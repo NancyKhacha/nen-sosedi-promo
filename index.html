@@ -114,6 +114,11 @@ main > .sec:first-child { padding-top: 48px; }
   .js [data-reveal].in { opacity: 1; transform: none; }
 }
 
+
+/* ---------- Сцена на блок: один кадр той ночи рядом с текстом ---------- */
+.scene-pic { margin: 0 0 32px; }
+.scene-pic img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--pos, 50% 45%); border-radius: 2px; }
+
 /* ---------- Знакомые мысли: курсив, как отзыв на задней обложке ---------- */
 .thoughts { list-style: none; margin-top: 32px; padding: 0; display: grid; gap: 16px; }
 .thoughts li { font: italic 500 22px/1.3 var(--head); color: var(--ink); }
@@ -218,9 +223,20 @@ footer > * { max-width: 40rem; margin-inline: auto; }
   .sec::before { margin-bottom: 88px; }
   main > .sec:first-child { padding-top: 96px; }
   .sec > *, .sec::before, footer > * { max-width: 44rem; }
+  /* сцена на десктопе: кадр и текст рядом, кадр то слева, то справа */
+  .sec.scene { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 72px; max-width: 76rem; margin-inline: auto; }
+  .sec.scene::before { grid-column: 1 / -1; width: 100%; max-width: none; }
+  .sec.scene > * { grid-column: 2; max-width: 40rem; margin-inline: 0; }
+  .sec.scene > .scene-pic { grid-column: 1; grid-row: 2 / 6; margin: 0; align-self: start; }
+  .sec.scene.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .sec.scene.flip > * { grid-column: 1; }
+  .sec.scene.flip > .scene-pic { grid-column: 2; }
+  .sec.scene > .facts { grid-column: 1 / -1; grid-row: 6; max-width: none; margin-top: 64px; }
+  .scene-pic img { aspect-ratio: 380 / 674; }
   .h2 { font-size: 72px; }
   .copy { margin-top: 36px; }
-  .js .thoughts, .js .thoughts li { font-size: 40px; }
+  .js .thoughts, .js .thoughts li { font-size: 36px; }
+  .js .thoughts { height: 2.8em; }
   .answer { font-size: 28px; }
   .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
   .facts dt { font-size: 112px; }
@@ -297,7 +313,8 @@ footer > * { max-width: 40rem; margin-inline: auto; }
 
 <main>
 
-<section class="sec" aria-labelledby="h-real">
+<section class="sec scene" aria-labelledby="h-real">
+  <figure class="scene-pic" style="--pos: 50% 40%"><img src="img/n-24.jpg" width="380" height="674" loading="lazy" alt="Аня спит, уткнувшись Максиму в спину"></figure>
   <h2 class="h2" id="h-real"><span class="mask"><span class="chrome">Основано на&nbsp;реальной истории одной пары</span></span></h2>
   <div class="copy" data-reveal>
     <p>Аню и&nbsp;Максима (имена изменены) мы&nbsp;нашли среди читателей «Нет, это нормально». Они согласились рассказать нам историю своей жизни без&nbsp;прикрас: как познакомились, как ждали ребенка и&nbsp;как в&nbsp;<span class="nowrap">какой-то</span> момент каждый решил, что другой его разлюбил.</p>
@@ -306,7 +323,8 @@ footer > * { max-width: 40rem; margin-inline: auto; }
   </div>
 </section>
 
-<section class="sec" aria-labelledby="h-thoughts">
+<section class="sec scene flip" aria-labelledby="h-thoughts">
+  <figure class="scene-pic" style="--pos: 50% 78%"><img src="img/n-26.jpg" width="380" height="674" loading="lazy" alt="Ночью на тумбочке светится телефон"></figure>
   <h2 class="h2" id="h-thoughts"><span class="mask"><span class="chrome">Знакомые мысли?</span></span></h2>
   <ul class="thoughts" id="thoughts">
     <li>«Вдруг секс навредит ребенку?»</li>
@@ -324,7 +342,8 @@ footer > * { max-width: 40rem; margin-inline: auto; }
   <p class="answer" data-reveal>На&nbsp;каждую из&nbsp;них есть ответ.</p>
 </section>
 
-<section class="sec" aria-labelledby="h-facts">
+<section class="sec scene" aria-labelledby="h-facts">
+  <figure class="scene-pic" style="--pos: 50% 40%"><img src="img/n-52.jpg" width="380" height="674" loading="lazy" alt="Аня ищет ответ в телефоне"></figure>
   <h2 class="h2" id="h-facts"><span class="mask"><span class="chrome">Ни&nbsp;одного совета «по&nbsp;опыту подруги»</span></span></h2>
   <div class="copy" data-reveal><p>Курс построен на&nbsp;доказательной медицине: каждый совет в&nbsp;разборах опирается на&nbsp;исследования, клинические рекомендации и&nbsp;мнение специалистов.</p></div>
   <dl class="facts">
@@ -336,12 +355,12 @@ footer > * { max-width: 40rem; margin-inline: auto; }
 
 <section class="sec" aria-labelledby="h-inside">
   <h2 class="h2" id="h-inside"><span class="mask"><span class="chrome">Что внутри</span></span></h2>
-  <p class="hook" data-reveal>Как Аня и&nbsp;Максим дошли до&nbsp;этой ночи и&nbsp;что было после нее, рассказывает роман.</p>
+  <p class="hook" data-reveal>Роман о&nbsp;том, как Аня и&nbsp;Максим дошли до&nbsp;этой ночи и&nbsp;что было дальше.</p>
   <ul class="offer">
-    <li data-reveal>Роман «Мы&nbsp;стали соседями?» целиком: текстом, в&nbsp;картинках и&nbsp;в&nbsp;аудио.</li>
-    <li data-reveal>Разбор врачей и&nbsp;психологов после каждой главы, его тоже можно слушать.</li>
-    <li data-reveal>Бонус: бесплатная первая консультация психолога Балансити стоимостью 5&nbsp;000&nbsp;₽, прийти можно вдвоем. Балансити&nbsp;— онлайн-сервис детских, подростковых и&nbsp;семейных психологов, туда попадает один кандидат из&nbsp;пятидесяти.</li>
-    <li data-reveal>Доступ бессрочный, подписки нет.</li>
+    <li data-reveal>Его можно читать, смотреть в&nbsp;картинках и&nbsp;слушать.</li>
+    <li data-reveal>После каждой главы разбор врачей и&nbsp;психологов, тоже с&nbsp;озвучкой.</li>
+    <li data-reveal>Первая консультация в&nbsp;Балансити в&nbsp;подарок, обычно она стоит 5&nbsp;000&nbsp;₽. Прийти можно вдвоем. Балансити&nbsp;— онлайн-сервис семейных, детских и&nbsp;подростковых психологов: из&nbsp;пятидесяти кандидатов туда берут одного.</li>
+    <li data-reveal>Доступ навсегда, без&nbsp;подписки.</li>
   </ul>
   <div class="ribbon">
     <div class="track">
@@ -352,7 +371,7 @@ footer > * { max-width: 40rem; margin-inline: auto; }
       <img src="img/n-20.jpg" width="380" height="674" loading="lazy" alt="Аня за кухонным столом">
       <img src="img/n-21.jpg" width="380" height="674" loading="lazy" alt="Вид из окна на пруд">
       <img src="img/n-25.jpg" width="380" height="674" loading="lazy" alt="Рука Ани на одеяле">
-      <img src="img/n-27.jpg" width="380" height="674" loading="lazy" alt="Аня заметила телефон">
+      <img src="img/n-50.jpg" width="380" height="674" loading="lazy" alt="Аня оглядывается">
       <img src="img/n-29.jpg" width="380" height="674" loading="lazy" alt="Пустой офис">
       <img src="img/n-32.jpg" width="380" height="674" loading="lazy" alt="Аня у окна">
       <img src="img/n-33.jpg" width="380" height="674" loading="lazy" alt="Аня с Тимой в дверях">
@@ -368,7 +387,7 @@ footer > * { max-width: 40rem; margin-inline: auto; }
       <img src="img/n-20.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
       <img src="img/n-21.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
       <img src="img/n-25.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
-      <img src="img/n-27.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-50.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
       <img src="img/n-29.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
       <img src="img/n-32.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
       <img src="img/n-33.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
@@ -404,11 +423,10 @@ footer > * { max-width: 40rem; margin-inline: auto; }
       <p>Мысль приходила и&nbsp;раньше, после ссор, и&nbsp;к&nbsp;утру уходила, как уходит температура. Но&nbsp;в&nbsp;ту&nbsp;ночь они не&nbsp;ссорились. Вечером Максим спросил, купить&nbsp;ли&nbsp;завтра творог, она ответила «купи», и&nbsp;это был весь их&nbsp;разговор за&nbsp;день. Аня не&nbsp;злилась и&nbsp;не&nbsp;плакала. Она раскладывала будущее так&nbsp;же, как раскладывала смету для&nbsp;заказчика, по&nbsp;строчкам. Однушка в&nbsp;Ярославле, в&nbsp;соседнем доме с&nbsp;родителями. Мама по&nbsp;вечерам забирает Тиму на&nbsp;час. Никто не&nbsp;вздыхает, когда она в&nbsp;девять вечера говорит «я&nbsp;спать». Никто не&nbsp;ищет по&nbsp;всей квартире свои черные носки и&nbsp;не&nbsp;спрашивает про&nbsp;них таким голосом, будто у&nbsp;него украли паспорт.</p>
       <figure class="still after" style="--pos: 50% 78%"><img src="img/n-22.jpg" width="380" height="674" loading="lazy" alt="Черные носки у комода"></figure>
       <p>Смета сошлась, и&nbsp;от&nbsp;этого Ане стало страшно. Тогда, на&nbsp;эскалаторе, она не&nbsp;поверила&nbsp;бы, что такая смета вообще может сойтись.</p>
-      <figure class="still before m-hide"><img src="img/n-24.jpg" width="380" height="674" loading="lazy" alt="Аня спит, уткнувшись Максиму в спину"></figure>
       <p>В&nbsp;тот февральский вечер от&nbsp;его пальто пахло морозом. Потом, на&nbsp;Бауманской, она засыпала, уткнувшись носом ему между лопаток, где кожа пахла сильнее всего&nbsp;— хлебом и&nbsp;<span class="nowrap">чем-то</span> его собственным, и&nbsp;говорила, что по&nbsp;этому запаху найдет его в&nbsp;любой толпе. Теперь его спина была на&nbsp;расстоянии вытянутой руки, и&nbsp;так Аня не&nbsp;засыпала уже очень давно.</p>
       <p>Было 3:40. Она запомнила время, как запоминают время аварии.</p>
       <p>В&nbsp;3:52&nbsp;мигнул телефон на&nbsp;тумбочке Максима.</p>
-      <figure class="still after" style="--pos: 50% 82%"><img src="img/n-26.jpg" width="380" height="674" loading="lazy" alt="Телефон светится на тумбочке Максима"></figure>
+      <figure class="still after" style="--pos: 50% 30%"><img src="img/n-27.jpg" width="380" height="674" loading="lazy" alt="Аня заметила, как мигнул телефон"></figure>
       <p>Аня не&nbsp;собиралась смотреть. Она посмотрела, потому что это был единственный свет в&nbsp;комнате, а&nbsp;на&nbsp;свет в&nbsp;темноте смотрят все, даже мотыльки и&nbsp;жены. На&nbsp;экране стояло имя, «Вика», и&nbsp;начало сообщения: «Ты&nbsp;еще не&nbsp;спишь? Я&nbsp;опять…» Остальное не&nbsp;поместилось.</p>
       <p>Экран погорел полминуты и&nbsp;погас. Тима отпустил грудь и&nbsp;уснул, раскинув руки, как человек, который сделал за&nbsp;ночь все, что мог. Аня не&nbsp;шевелилась.</p>
       <p>Она знала, кто такая Вика. Коллега из&nbsp;соседнего отдела, двадцать девять лет. Максим упоминал ее&nbsp;раза три, всегда между делом, и&nbsp;поэтому Аня запомнила имя.</p>
@@ -433,7 +451,6 @@ footer > * { max-width: 40rem; margin-inline: auto; }
       <p>В&nbsp;6:15&nbsp;зазвонил будильник. Максим выключил его с&nbsp;первой ноты, оделся в&nbsp;темноте и&nbsp;наклонился над&nbsp;сыном. Тима спал на&nbsp;спине, закинув руки за&nbsp;голову, <span class="nowrap">точь-в-точь</span> как спал сам Максим. Максим поцеловал его в&nbsp;макушку, теплую и&nbsp;пахнущую молоком. Жену он&nbsp;целовать не&nbsp;стал, чтобы не&nbsp;разбудить.</p>
       <figure class="still after m-hide"><img src="img/n-49.jpg" width="380" height="674" loading="lazy" alt="Максим целует спящего Тиму"></figure>
       <p>Аня слышала, как хлопнула дверь и&nbsp;загудел лифт. Она дождалась, пока гул стихнет, взяла телефон и&nbsp;набрала в&nbsp;поиске: «как понять, что муж изменяет».</p>
-      <figure class="still after m-hide"><img src="img/n-52.jpg" width="380" height="674" loading="lazy" alt="Аня набирает поисковый запрос"></figure>
       <p>Через три дня Тиме исполнялся год. Торт с&nbsp;большой голубой единицей свекровь заказала еще в&nbsp;октябре.</p>
       <figure class="still after" style="--pos: 50% 62%"><img src="img/n-53.jpg" width="380" height="674" loading="lazy" alt="Торт с голубой единицей"></figure>
     </div>
@@ -459,7 +476,7 @@ footer > * { max-width: 40rem; margin-inline: auto; }
     <details><summary>А&nbsp;послушать можно?</summary><p>Да. Озвучен весь курс: и&nbsp;роман, и&nbsp;разборы.</p></details>
     <details><summary>Насколько это откровенно?</summary><p>Курс 18+. О&nbsp;сексе мы&nbsp;пишем прямо и&nbsp;без&nbsp;стыдливых слов, но&nbsp;без&nbsp;пошлости.</p></details>
     <details><summary>Это заменит врача или&nbsp;психолога?</summary><p>Нет. В&nbsp;каждом разборе сказано, когда идти к&nbsp;врачу и&nbsp;к&nbsp;какому, а&nbsp;первая консультация психолога Балансити идет к&nbsp;курсу в&nbsp;подарок.</p></details>
-    <details><summary>Хочу подарить курс?</summary><p>Для&nbsp;этого есть ссылка «Подарить курс». Хороший подарок паре, которая ждет ребенка: про&nbsp;секс после родов им&nbsp;вряд&nbsp;ли&nbsp;расскажет <span class="nowrap">кто-то</span> еще.</p></details>
+    <details><summary>Хочу подарить курс?</summary><p>Для&nbsp;этого есть кнопка «Подарить» рядом с&nbsp;«Купить». Хороший подарок паре, которая ждет ребенка: про&nbsp;секс после родов им&nbsp;вряд&nbsp;ли&nbsp;расскажет <span class="nowrap">кто-то</span> еще.</p></details>
   </div>
 </section>
 
