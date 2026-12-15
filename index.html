@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мы стали соседями? Первый в истории полезный графический роман. Курс НЭН и Балансити</title>
+<meta name="description" content="Как остаться любовниками, если стали родителями. Роман «Мы стали соседями?» и разбор врачей и психологов после каждой главы.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Мы стали соседями?">
+<meta property="og:description" content="Первый в истории полезный графический роман. Как остаться любовниками, если стали родителями.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/c-18.jpg">
+<style>
+/* Hallmark · shape: one story read by scroll (after the Santioni Notturno promo): the cover where three night frames take turns, the real couple, the night thoughts lighting up like a phone, the figures, the whole prologue, what is inside with a drifting strip of frames, questions · genre: editorial · theme: custom (by request: chrome on black, after Warner's Memories of Midnight 1991 and Master of the Game 1983; from the NEN system only the logo and the fonts) · job: buy · idea: "a black Sidney Sheldon paperback that tells one night: she lies awake, he lies awake, forty centimetres between them" · vibe: "eighties bestseller, black gloss, chrome, one night"
+ * paper: #0B0B0C (--bg) · accent: red, only the word «полезный» (--red) · display: Fira Sans · body: Onest · hero: three frames of the graphic novel cross-fading inside the cover with a subtitle, the claim in chrome capitals · nav: the NEN and Balansity logos centred at one height, as on the publisher's Nakazarium · footer: a colophon and two links · imagery: frames 18, 35, 11 and the night frames 12–53 of the graphic novel, one series · signature: the cover frame splits down the middle as you start to scroll, the forty centimetres opening between them
+ * axes: dark/grotesk-sans/cool · posture: black gloss throughout, no cards, one floating buy button · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · waive 2b · chrome gradient text only on the headline and the section heads, on black · the owner chose the chrome capitals of the Warner Sheldon covers */
+/* Hallmark · waive 38iii · «полезный» is the only red on the page and appears once, in the hero · the owner's brief sets this word in colour inside the headline */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V1 · weakest: V, the night frames on Drive are 380 px wide and go soft on a retina phone */
+:root {
+  --bg: #0B0B0C; --deep: #050506; --plate: #141518;
+  --ink: #E6E8EB; --soft: #A3A8AF; --faint: #6E737A; --rule: #2C2F34;
+  --chrome-hi: #FFFFFF; --hi-text: #F5F6F8; --chrome: #E3E6EA; --chrome-mid: #B0B6BD; --chrome-lo: #7C828A;
+  --red: #E5383B; --btn-ink: #0B0B0C; --focus: #FFFFFF;
+  --glass: #FFFFFF14; --glass-line: #FFFFFF26; --glow: #9DB4FF33; --shade: #0B0B0CEB; --shade-0: #0B0B0C00;
+  --head: "Fira Sans", system-ui, sans-serif; --text: "Onest", system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: 20px; --bar: 76px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-padding-bottom: calc(var(--bar) + 16px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-family: var(--head); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.nowrap { white-space: nowrap; }
+.wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); }
+
+/* хром: вертикальный градиент с линией горизонта, как на обложках Warner */
+.chrome { background: linear-gradient(100deg, var(--chrome-lo) 0%, var(--chrome) 18%, var(--chrome-hi) 28%, var(--chrome-mid) 40%, var(--chrome-lo) 55%, var(--chrome) 72%, var(--chrome-hi) 80%, var(--chrome-mid) 90%, var(--chrome-lo) 100%); background-size: 260% 100%; background-position: calc(var(--shine, 0.2) * 100%) 50%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* серебряный перелив: блик едет по буквам вместе с прокруткой, на обложке медленно проходит сам */
+@media (prefers-reduced-motion: no-preference) {
+  .cover h1.chrome { animation: shine 9s ease-in-out infinite alternate; }
+}
+@keyframes shine { from { background-position: 8% 50%; } to { background-position: 92% 50%; } }
+.h2 { font: 700 34px/1.08 var(--head); text-transform: uppercase; letter-spacing: -0.005em; }
+
+/* ---------- Обложка ---------- */
+.cover { position: relative; min-height: max(620px, 100svh); display: grid; background: var(--deep); isolation: isolate; }
+.frames { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
+.half { position: absolute; inset: 0; will-change: transform; }
+.half.l { clip-path: inset(0 50% 0 0); transform: translateX(calc(var(--split, 0) * -1px)); }
+.half.r { clip-path: inset(0 0 0 50%); transform: translateX(calc(var(--split, 0) * 1px)); }
+.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: opacity 900ms ease, transform 14s linear; }
+.js .shot { opacity: 0; transform: scale(1.07); }
+.js .shot.s1, .js .cover.run .shot.on { opacity: 1; transform: scale(1); }
+.js .cover.run .shot.s1:not(.on) { opacity: 0; transform: scale(1.07); }
+.frames::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--shade) 0%, var(--shade-0) 16%, var(--shade-0) 38%, var(--shade) 72%, var(--bg) 100%); }
+.cover-in { position: relative; z-index: 2; display: flex; flex-direction: column; padding: 24px var(--gutter) calc(var(--bar) + 16px); }
+.logos { display: flex; justify-content: center; align-items: center; gap: 12px; color: var(--ink); }
+.logos svg { flex: none; height: 26px; }
+.logos .nen { width: 58px; }
+.logos .bal { width: 118px; }
+.logos .x { font: 400 22px/1 var(--head); }
+.age { position: absolute; top: 25px; right: var(--gutter); z-index: 3; font: 500 14px/20px var(--text); color: var(--soft); }
+.cover-text { margin-top: auto; text-align: center; }
+/* мысль героя на его кадре: мелко, рядом с лицом */
+.thinks { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.strip { display: none; }
+.think { position: absolute; top: var(--t); max-width: 8.5em; font: italic 500 17px/1.3 var(--head); color: var(--ink); text-shadow: 0 1px 2px var(--bg), 0 0 14px var(--bg), 0 0 28px var(--bg); transition: opacity 700ms ease, transform 700ms ease; }
+.js .think { opacity: 0; transform: translateY(6px); }
+.think.l { left: var(--gutter); }
+.think.r { right: var(--gutter); text-align: right; }
+.js .think.first, .js .cover.run .think.on { opacity: 1; transform: none; }
+.js .cover.run .think.first:not(.on) { opacity: 0; transform: translateY(6px); }
+.title { font: 600 18px/24px var(--head); color: var(--soft); transition: color 700ms ease; }
+.cover.lit .title { color: var(--hi-text); }
+.cover h1 { margin-top: 8px; font: 800 clamp(34px, 9.4vw, 46px)/0.98 var(--head); text-transform: uppercase; letter-spacing: -0.01em; }
+.cover h1 span { display: block; }
+.cover h1 .red { color: var(--red); -webkit-text-fill-color: var(--red); }
+.lead { max-width: 22em; margin: 16px auto 0; font: 400 17px/24px var(--text); color: var(--soft); }
+
+
+/* ---------- Плавающая кнопка ---------- */
+.buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 16px; padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, var(--shade-0), var(--shade) 30%); }
+.btn { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 24px; border-radius: 3px; background: linear-gradient(180deg, var(--chrome-hi) 0%, var(--chrome) 45%, var(--chrome-mid) 55%, var(--chrome) 100%); color: var(--btn-ink); font: 700 17px/22px var(--head); text-decoration: none; white-space: nowrap; transition: filter 150ms, transform 150ms; }
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
+.btn[aria-disabled="true"], .mode:disabled { opacity: 0.5; cursor: not-allowed; }
+.gift, .give { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 20px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--chrome); color: var(--ink); font: 700 17px/22px var(--head); text-decoration: none; white-space: nowrap; transition: background-color 150ms, opacity 300ms; }
+.gift { flex: none; }
+.gift:hover, .give:hover { background: var(--glass); }
+.gift:active, .give:active { transform: translateY(1px); }
+/* когда на экране ссылка «Подарить курс» под составом, вторую в плавающей панели прячем */
+.buy.quiet .gift { opacity: 0; pointer-events: none; }
+.gift:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
+
+/* ---------- Блоки ---------- */
+.block { padding-block: 72px; }
+main > .block:first-child { padding-top: 40px; }
+.block + .block { padding-top: 24px; }
+.text { max-width: 36rem; margin-top: 20px; color: var(--soft); }
+.text.ink { color: var(--ink); }
+
+/* проявление: строка заголовка выезжает из-под маски, текст проступает */
+.mask { display: block; overflow: clip; padding-bottom: 0.06em; }
+.mask > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .mask > span { transform: translateY(105%); transition: transform 900ms var(--ease); }
+  .js .in .mask > span, .js .mask.in > span { transform: none; }
+  .js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+}
+
+/* ---------- Знакомые мысли: загораются по одной, как уведомление ночью ---------- */
+.thoughts { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
+.thoughts li { max-width: 26rem; font: 500 18px/1.4 var(--text); color: var(--ink); }
+.answer { margin-top: 28px; font: 700 24px/1.25 var(--head); color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .thoughts { position: relative; display: block; height: 96px; }
+  .js .thoughts::before { content: ""; position: absolute; left: -10%; right: -10%; top: -30px; bottom: -30px; background: radial-gradient(closest-side, var(--glow), var(--shade-0)); opacity: 0; transition: opacity 600ms var(--ease); pointer-events: none; }
+  .js .thoughts.lit::before { opacity: 1; }
+  .js .thoughts li { position: absolute; top: 0; left: 0; right: 0; padding: 16px 20px; border-radius: 14px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line); opacity: 0; transform: translateY(-14px) scale(0.97); transition: opacity 500ms var(--ease) 350ms, transform 600ms var(--ease) 350ms; }
+  .js .thoughts li.on { opacity: 1; transform: none; }
+  .js .thoughts li.off { opacity: 0; transform: translateY(10px) scale(0.98); transition: opacity 250ms ease-out, transform 250ms ease-out; }
+}
+
+/* ---------- Цифры ---------- */
+.facts { margin: 32px 0 0; display: grid; gap: 28px; }
+.facts div { display: grid; gap: 4px; }
+.facts dt { font: 800 76px/0.95 var(--head); font-variant-numeric: tabular-nums; }
+.facts dd { margin: 0; max-width: 22rem; color: var(--soft); }
+
+/* ---------- Пролог ---------- */
+.modes { display: flex; gap: 28px; margin-top: 24px; border-bottom: 1px solid var(--rule); }
+.mode { position: relative; min-height: 48px; padding: 0; border: 0; background: none; color: var(--faint); font: 600 18px/24px var(--head); cursor: pointer; transition: color 150ms; }
+.mode::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--chrome); transform: scaleX(0); transition: transform 300ms var(--ease); }
+.mode:hover { color: var(--ink); }
+.mode[aria-selected="true"] { color: var(--ink); }
+.mode[aria-selected="true"]::after { transform: scaleX(1); }
+.mode:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
+.view { margin-top: 24px; }
+.read { max-width: 40rem; }
+/* переключатель пролога прилипает к верху, пока читаешь: «Свернуть» всегда под рукой */
+.modes { position: sticky; top: 0; z-index: 5; background: var(--bg); }
+.fold { margin-left: auto; min-height: 48px; padding: 0; border: 0; background: none; color: var(--soft); font: 500 16px/24px var(--text); cursor: pointer; transition: color 150ms; }
+.fold:hover { color: var(--ink); }
+.fold:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
+.fold[hidden] { display: none; }
+/* кадры той же ночи между абзацами */
+.still { width: 62%; margin: 28px auto; }
+.still img { width: 100%; height: auto; border-radius: 2px; }
+.read p { margin-top: 16px; color: var(--ink); }
+.read p:first-child { margin-top: 0; }
+.read .intro { font-style: italic; color: var(--soft); }
+.read h3 { margin-top: 32px; font: 700 20px/26px var(--head); color: var(--ink); }
+.read .big { margin-top: 20px; font: 700 28px/1.2 var(--head); }
+.read::after { content: ""; display: block; clear: both; }
+.note { margin-bottom: 16px; color: var(--soft); }
+.view audio { width: 100%; max-width: 40rem; color-scheme: dark; }
+.view video { width: 100%; height: auto; max-width: 360px; aspect-ratio: 9 / 16; border-radius: 3px; background: var(--deep); }
+
+/* ---------- Что внутри: лента кадров едет сама ---------- */
+.ribbon { margin-top: 32px; overflow: hidden; }
+.track { display: flex; gap: 12px; width: max-content; }
+.track img { height: 240px; width: auto; aspect-ratio: 380 / 674; object-fit: cover; border-radius: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .track { animation: drift 90s linear infinite; }
+  .ribbon:hover .track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon { overflow-x: auto; }
+  .track [aria-hidden="true"] { display: none; }
+}
+@keyframes drift { to { transform: translateX(calc(-50% - 6px)); } }
+.inside-list { list-style: none; margin: 32px 0 0; padding: 0; max-width: 40rem; }
+.inside-list li { position: relative; padding: 16px 0 16px 28px; border-top: 1px solid var(--rule); }
+.inside-list li::before { content: ""; position: absolute; left: 0; top: 29px; width: 12px; height: 1px; background: var(--chrome); }
+.inside-list li:last-child { border-bottom: 1px solid var(--rule); }
+.give { margin-top: 28px; }
+.give:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
+
+/* ---------- Вопросы ---------- */
+.qa { margin-top: 24px; max-width: 46rem; border-top: 1px solid var(--rule); }
+.qa details { border-bottom: 1px solid var(--rule); }
+.qa summary { position: relative; list-style: none; cursor: pointer; padding: 20px 40px 20px 0; font: 600 19px/26px var(--head); color: var(--ink); transition: color 150ms; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before, .qa summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 1.5px; background: var(--chrome); transition: transform 300ms var(--ease); }
+.qa summary::after { transform: rotate(90deg); }
+.qa details[open] summary::after { transform: rotate(0deg); }
+.qa summary:hover { color: var(--hi-text); }
+.qa summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
+.qa details p { padding: 0 0 20px; color: var(--soft); max-width: 40rem; }
+
+footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(--rule); color: var(--soft); font: 400 15px/24px var(--text); }
+.legal { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
+.legal a { padding-block: 8px; transition: color 150ms; }
+.legal a:hover { color: var(--ink); }
+.legal a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
+
+@media (min-width: 900px) {
+  :root { --gutter: 56px; --bar: 96px; }
+  body { font-size: 19px; }
+  .cover { display: block; min-height: 0; background: var(--bg); }
+  .frames, .thinks { display: none; }
+  .cover-in { display: flex; flex-direction: column; align-items: center; min-height: min(100svh, 940px); padding: 28px var(--gutter) 40px; }
+  .logos svg { height: 32px; }
+  .logos .nen { width: 71px; }
+  .logos .bal { width: 145px; }
+  .logos .x { font-size: 28px; }
+  .age { top: 36px; right: 40px; }
+  .strip { display: flex; justify-content: center; gap: 16px; height: clamp(300px, calc(100svh - 440px), 560px); margin-top: 24px; }
+  .panel { position: relative; flex: none; height: 100%; margin: 0; }
+  .panel img { height: 100%; width: auto; max-width: none; }
+  .panel.l { transform: translateX(calc(var(--split, 0) * -1px)); }
+  .panel.r { transform: translateX(calc(var(--split, 0) * 1px)); }
+  .panel .think { width: 11em; max-width: none; font-size: 20px; }
+  .panel.l .think { right: calc(100% + 32px); text-align: right; }
+  .panel.r .think { left: calc(100% + 32px); }
+  .cover-text { margin-top: 28px; text-align: center; }
+  .title { font-size: 22px; line-height: 28px; }
+  .cover h1 { max-width: 15em; margin-inline: auto; font-size: clamp(48px, 4.6vw, 68px); margin-top: 12px; }
+  .cover h1 span { display: inline; }
+  .lead { max-width: 32em; margin-inline: auto; margin-top: 12px; font-size: 21px; line-height: 30px; }
+  .buy { left: auto; right: 0; bottom: 0; padding: 0 40px 32px; gap: 28px; background: none; }
+  .btn { flex: none; padding-inline: 40px; min-height: 56px; }
+  .block { padding-block: 120px; }
+  .block + .block { padding-top: 40px; }
+  .h2 { font-size: 52px; }
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 72px; align-items: start; }
+  .split > :last-child > :first-child { margin-top: 0; }
+  .thoughts li { font-size: 20px; }
+  .js .thoughts { height: 104px; }
+  .answer { font-size: 30px; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; }
+  .facts dt { font-size: 112px; }
+  .read .big { font-size: 34px; }
+  .read { position: relative; }
+  .still { position: absolute; left: calc(100% + 64px); width: 220px; margin: 0; }
+  .still.before { margin-top: 6px; }
+  .still.after { transform: translateY(-100%); margin-top: -6px; }
+  .still.skip { display: none; }
+  .track img { height: 360px; }
+  .view video { max-width: 400px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .half.l, .half.r { transform: none; }
+  .btn, .gift, .give, .mode, .mode::after, .qa summary::after { transition: none; }
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-nen" viewBox="0 0 89 40"><path d="M41.921 0.0261418C44.5004 0.0261452 48.3564 0.781767 51.1442 2.31895C53.932 3.85614 56.1205 5.96649 57.7359 8.62399C57.9443 8.96268 58.1267 9.27533 58.283 9.61401C59.5075 12.011 60.1329 14.6425 60.1329 17.4824C60.1329 20.3223 59.5075 22.9277 58.283 25.3508C58.1006 25.6895 57.9182 26.0282 57.7359 26.3408C56.865 27.8113 55.8141 29.1018 54.5833 30.221V39.4039C54.5833 39.9427 53.9242 40.204 53.5551 39.8115L48.0875 33.9966C46.1722 34.6269 44.1317 34.9386 41.9731 34.9386C38.6122 34.9386 36.9446 34.4436 34.6519 33.4536C32.75 32.6459 31.1607 31.5516 29.8319 30.2229C29.5453 29.9363 29.2847 29.6497 29.0242 29.3371C28.1644 28.2428 27.7476 27.2006 27.7476 26.2105C27.7476 25.2205 28.1384 24.1784 28.92 23.3968C29.2066 23.1102 29.4932 22.8756 29.8319 22.6933C30.4051 22.3806 31.0565 22.2242 31.7859 22.2242C33.0105 22.2242 34.1309 22.7714 35.147 23.8657C37.1271 25.8718 39.3938 26.8879 41.9731 26.8879C44.5524 26.8879 45.8552 26.3669 47.3923 25.3247C48.9295 24.2826 49.9978 22.8756 50.5971 21.0518H41.7647C40.6444 21.0518 39.7325 20.7131 39.0291 20.0097C38.3256 19.3063 37.9869 18.4464 37.9869 17.3782C37.9869 16.31 38.3256 15.4502 39.0291 14.7467C39.7325 14.0433 40.6444 13.7046 41.7647 13.7046H50.4929C49.8155 11.9589 48.7212 10.6041 47.2361 9.58799C45.751 8.57189 43.9792 8.07687 41.9731 8.07687C39.9669 8.0769 36.9446 9.09296 35.0948 11.0991C34.0787 12.1933 32.9584 12.7406 31.7339 12.7406C30.5094 12.7406 30.4051 12.5842 29.8319 12.2977C29.4932 12.1153 29.1545 11.8808 28.8679 11.5681C28.0863 10.7865 27.6955 9.8485 27.6955 8.75424C27.6955 7.65999 28.1124 6.59178 28.9722 5.6278C29.2327 5.28911 29.5193 4.97642 29.8319 4.68983C31.1607 3.36109 32.75 2.29285 34.5998 1.51123C36.8926 0.521181 39.3417 0.0261473 41.921 0.0261418Z" fill="currentColor"/>
+<path d="M25.4288 0C26.7055 9.54257e-06 27.7736 0.416812 28.5813 1.25051C29.0503 1.74553 29.389 2.29271 29.5975 2.918C28.9722 3.46514 28.399 4.03836 27.8779 4.68972C26.8097 5.91426 26.2625 7.26906 26.2625 8.7281C26.2625 10.1871 26.3928 10.1611 26.6533 10.7863C26.9139 11.4116 27.3307 12.0109 27.8518 12.532C28.3729 13.0531 28.9722 13.4439 29.6235 13.7305C29.7017 13.7565 29.7538 13.7826 29.8319 13.8087V21.1559C29.7798 21.1559 29.7278 21.182 29.6757 21.2081C29.0243 21.4686 28.425 21.8854 27.9039 22.4065C27.3829 22.9276 26.9921 23.5268 26.7055 24.1521C26.445 24.8034 26.3146 25.4809 26.3146 26.2104C26.3146 27.5131 26.8357 28.868 27.9039 30.1968V30.2228C28.425 30.8481 28.9722 31.4212 29.5714 31.9423C29.363 32.5676 29.0243 33.1408 28.5553 33.6358C27.7216 34.4956 26.6794 34.9385 25.4288 34.9385C24.1782 34.9385 23.136 34.4956 22.3023 33.6358C21.4686 32.7761 21.0517 31.6817 21.0517 30.4051V20.8432H8.75412V30.4051C8.75412 31.7078 8.33723 32.7761 7.5035 33.6358C6.66977 34.4956 5.62764 34.9385 4.37706 34.9385C3.12646 34.9385 2.08424 34.4956 1.25051 33.6358C0.416791 32.7761 0 31.6817 0 30.4051V4.55947C0 3.25678 0.416788 2.18848 1.25051 1.3287C2.08424 0.468912 3.12646 0.0260256 4.37706 0.0260256C5.62764 0.0260259 6.66977 0.468935 7.5035 1.3287C8.33723 2.18849 8.75412 3.28282 8.75412 4.55947V12.9229H21.0517V4.45525C21.0517 3.15255 21.4686 2.11029 22.2763 1.25051C23.0839 0.416792 24.1522 0 25.4288 0Z" fill="currentColor"/>
+<path d="M83.764 0C85.0406 6.47087e-06 86.1089 0.41678 86.9166 1.25051C87.7243 2.08424 88.1411 3.15255 88.1411 4.45525V30.4051C88.1411 31.7078 87.7242 32.7761 86.8904 33.6358C86.0567 34.4956 85.0146 34.9385 83.764 34.9385C82.5134 34.9385 81.4712 34.4956 80.6375 33.6358C79.8037 32.7761 79.3868 31.6817 79.3868 30.4051V20.8432H67.0893V30.4051C67.0893 31.7078 66.6725 32.7761 65.8388 33.6358C65.0051 34.4956 63.9628 34.9385 62.7122 34.9385C61.4616 34.9385 60.4195 34.4956 59.5858 33.6358C58.7521 32.7761 58.3352 31.6817 58.3352 30.4051V28.1124C58.5697 27.7737 58.778 27.435 59.0125 27.0702C59.8723 25.6372 60.5237 24.1001 60.9667 22.4847C61.4096 20.8954 61.618 19.2019 61.618 17.4823C61.618 15.7628 61.4096 14.0691 60.9667 12.4798C60.5237 10.8906 59.8723 9.35337 59.0125 7.89435C58.8041 7.52959 58.5696 7.19086 58.3352 6.85216V4.55947C58.3352 3.25676 58.7521 2.18849 59.5858 1.3287C60.4195 0.468934 61.4616 0.0260271 62.7122 0.0260256C63.9628 0.0260256 65.0051 0.468912 65.8388 1.3287C66.6725 2.18848 67.0893 3.28283 67.0893 4.55947V12.9229H79.3868V4.45525C79.3868 3.15255 79.8038 2.11029 80.6114 1.25051C81.4191 0.416788 82.4874 0 83.764 0Z" fill="currentColor"/></symbol>
+  <symbol id="logo-bal" viewBox="0 0 1198 264"><path d="M407.219 198.197V190.201C407.219 182.114 403.996 178.071 397.551 178.071H369.654V212.257L390.37 212.533C397.183 212.533 401.878 210.879 404.456 207.57C406.298 204.997 407.219 201.873 407.219 198.197ZM369.101 121.829C369.101 139.657 369.285 151.42 369.654 157.118C389.173 156.566 403.812 157.026 413.571 158.496C423.515 159.967 429.5 164.837 431.525 173.108C433.735 181.195 434.84 185.882 434.84 187.169V203.711C434.84 212.165 431.617 219.058 425.172 224.388C418.727 229.534 409.889 232.107 398.656 232.107H342.309L342.033 100.049L367.72 100.324H426.001L425.725 121.829H369.101Z" fill="currentColor"/>
+<path d="M535.571 229.35H507.949V219.977C507.581 228.064 499.663 232.107 484.195 232.107C473.515 232.107 463.755 228.615 454.917 221.631C445.526 214.095 440.83 205.181 440.83 194.888C440.83 188.272 442.671 181.655 446.354 175.038C450.037 168.238 454.548 162.816 459.888 158.772C466.333 153.993 474.896 151.604 485.576 151.604C494.783 151.604 502.241 152.89 507.949 155.464V148.02C507.949 132.581 501.965 124.861 489.996 124.861C484.84 124.861 480.973 126.24 478.395 128.997C476.553 131.019 474.712 134.878 472.87 140.576H445.526C445.526 129.181 449.577 119.439 457.679 111.352C465.781 103.265 475.541 99.2215 486.957 99.2215H494.139C505.556 99.2215 515.315 103.265 523.417 111.352C531.519 119.439 535.571 129.181 535.571 140.576V229.35ZM507.949 193.786C507.949 188.823 505.924 184.596 501.873 181.103C498.006 177.611 493.586 175.865 488.615 175.865C483.643 175.865 478.763 177.887 473.975 181.931C469.372 185.79 467.07 190.11 467.07 194.888C467.07 199.667 469.556 203.619 474.528 206.743C478.947 209.684 483.643 211.154 488.615 211.154C493.586 211.154 498.006 209.5 501.873 206.192C505.924 202.7 507.949 198.564 507.949 193.786Z" fill="currentColor"/>
+<path d="M541.248 232.107L573.013 100.049L602.567 100.324L633.227 232.107H604.501L587.652 136.716L570.527 232.107H541.248Z" fill="currentColor"/>
+<path d="M732.913 229.35H705.292V219.977C704.924 228.064 697.006 232.107 681.538 232.107C670.858 232.107 661.098 228.615 652.26 221.631C642.868 214.095 638.173 205.181 638.173 194.888C638.173 188.272 640.014 181.655 643.697 175.038C647.38 168.238 651.891 162.816 657.231 158.772C663.676 153.993 672.239 151.604 682.919 151.604C692.126 151.604 699.584 152.89 705.292 155.464V148.02C705.292 132.581 699.308 124.861 687.339 124.861C682.183 124.861 678.316 126.24 675.738 128.997C673.896 131.019 672.055 134.878 670.213 140.576H642.868C642.868 129.181 646.92 119.439 655.022 111.352C663.124 103.265 672.883 99.2215 684.3 99.2215H691.482C702.898 99.2215 712.658 103.265 720.76 111.352C728.862 119.439 732.913 129.181 732.913 140.576V229.35ZM705.292 193.786C705.292 188.823 703.267 184.596 699.216 181.103C695.349 177.611 690.929 175.865 685.957 175.865C680.986 175.865 676.106 177.887 671.318 181.931C666.715 185.79 664.413 190.11 664.413 194.888C664.413 199.667 666.899 203.619 671.871 206.743C676.29 209.684 680.986 211.154 685.957 211.154C690.929 211.154 695.349 209.5 699.216 206.192C703.267 202.7 705.292 198.564 705.292 193.786Z" fill="currentColor"/>
+<path d="M826.312 232.107H799.796V180.552H767.755L768.031 232.107H741.515L741.791 100.049H767.755V150.777H799.796L800.072 100.049H826.036L826.312 232.107Z" fill="currentColor"/>
+<path d="M925.465 190.753C925.465 202.148 921.414 211.89 913.312 219.977C905.21 228.064 895.45 232.107 884.034 232.107H876.852C865.435 232.107 855.676 228.064 847.574 219.977C839.471 211.89 835.42 202.148 835.42 190.753V140.576C835.42 129.181 839.471 119.439 847.574 111.352C855.676 103.265 865.435 99.2215 876.852 99.2215H884.034C895.45 99.2215 905.21 103.265 913.312 111.352C921.414 119.439 925.465 129.181 925.465 140.576V155.188H897.844C897.844 145.447 897.108 138.554 895.635 134.511C893.057 127.343 887.809 123.759 879.89 123.759C868.658 123.759 863.042 131.478 863.042 146.917V183.309C863.042 198.748 869.026 206.468 880.995 206.468C889.098 206.468 894.254 203.067 896.463 196.267C897.384 193.142 897.844 186.342 897.844 175.865H925.465V190.753Z" fill="currentColor"/>
+<path d="M1018.34 100.324L1018.07 232.107H992.104L991.827 157.945L958.682 232.107H932.718L933.547 100.324H960.063L957.025 180.552L989.065 100.324H1018.34Z" fill="currentColor"/>
+<path d="M1105.89 125.137H1080.2L1080.48 232.107H1054.51L1054.24 125.137H1029.38V100.049H1105.89V125.137Z" fill="currentColor"/>
+<path d="M1198 100.324L1197.72 232.107H1171.76L1171.48 157.945L1138.34 232.107H1112.37L1113.2 100.324H1139.72L1136.68 180.552L1168.72 100.324H1198Z" fill="currentColor"/>
+<path d="M89.674 0C113.043 0.000395882 131.988 18.6995 131.988 41.7659C131.988 57.4257 123.255 71.0699 110.335 78.2196C128.547 83.8217 136.679 98.859 151.124 111.123C165.569 123.387 188.786 124.769 199.656 122.065C191.134 116.859 185.464 107.609 185.464 97.0616C185.464 80.7883 198.96 67.5962 215.608 67.5962C232.257 67.5964 245.753 80.7884 245.753 97.0616C245.753 107.957 239.702 117.469 230.708 122.568C255.606 129.635 288.867 171.064 288.867 204.908C288.867 249.236 248.481 264 204.319 264C196.176 264 196.737 257.048 201.871 250.797C206.768 244.835 211.297 238.91 215.045 233.343C230.963 209.696 230.963 174.226 204.433 162.403C184.847 153.674 169.868 166.385 158.62 175.184C154.426 178.465 148.272 165.972 144.732 161.244C135.301 148.648 119.264 136.66 96.622 146.751C65.5771 160.586 58.8735 197.98 77.5005 225.651C82.1507 232.559 88.777 241.732 96.622 250.797C101.462 256.389 105.682 264 95.1142 264C48.1442 264 1.57558e-08 260.777 0 194.538C-8.27578e-09 121.326 44.9789 83.9729 68.2398 77.782C55.7454 70.5221 47.3591 57.1117 47.3591 41.7659C47.3592 18.6992 66.3044 0 89.674 0Z" fill="currentColor"/>
+<path d="M194.59 228.158C192.167 231.591 185.47 240.22 182.304 243.897C155.992 274.836 125.97 256.788 114.247 243.897C109.175 238.306 101.883 228.389 98.8759 224.129C86.8312 207.064 91.1659 184.003 111.24 175.47C125.881 169.247 136.251 176.64 142.35 184.408C144.639 187.324 151.036 199.981 154.337 197.265C163.036 190.107 175.063 179.025 187.728 184.408C204.883 191.7 204.883 213.575 194.59 228.158Z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="cover" id="top">
+  <div class="frames" aria-hidden="true">
+    <div class="half l">
+      <img class="shot s1" src="img/c-18.jpg" width="380" height="674" alt="">
+      <img class="shot s2" src="img/c-35.jpg" width="380" height="674" alt="">
+      <img class="shot s3" src="img/c-11.jpg" width="624" height="1254" alt="">
+    </div>
+    <div class="half r">
+      <img class="shot s1" src="img/c-18.jpg" width="380" height="674" alt="">
+      <img class="shot s2" src="img/c-35.jpg" width="380" height="674" alt="">
+      <img class="shot s3" src="img/c-11.jpg" width="624" height="1254" alt="">
+    </div>
+  </div>
+  <div class="thinks">
+    <p class="think l first" data-k="a0" style="--t: 29%">Он&nbsp;меня больше не&nbsp;хочет?</p>
+    <p class="think r" data-k="a1" style="--t: 19%">Такая я&nbsp;ему не&nbsp;нужна?</p>
+    <p class="think l" data-k="a2" style="--t: 42%">Тебе противно со&nbsp;мной?</p>
+    <p class="think r" data-k="a3" style="--t: 33%">Мы&nbsp;теперь только мама и&nbsp;папа?</p>
+    <p class="think l" data-k="a4" style="--t: 15%">Скажу «нет», и&nbsp;он&nbsp;уйдет?</p>
+    <p class="think r" data-k="m0" style="--t: 47%">Она меня разлюбила?</p>
+    <p class="think l" data-k="m1" style="--t: 15%">А&nbsp;что мне теперь можно?</p>
+    <p class="think r" data-k="m2" style="--t: 22%">Тиме можно, а&nbsp;мне нет?</p>
+    <p class="think r" data-k="m3" style="--t: 34%">Меня здесь любит только сын?</p>
+    <p class="think l" data-k="m4" style="--t: 27%">Если дело не&nbsp;во&nbsp;мне, то&nbsp;в&nbsp;чем?</p>
+  </div>
+  <span class="age">18+</span>
+  <div class="cover-in">
+    <div class="logos" role="img" aria-label="«Нет, это нормально» и Балансити">
+      <svg class="nen" aria-hidden="true"><use href="#logo-nen"/></svg>
+      <span class="x" aria-hidden="true">×</span>
+      <svg class="bal" aria-hidden="true"><use href="#logo-bal"/></svg>
+    </div>
+    <div class="strip" aria-hidden="true">
+      <figure class="panel l"><img src="img/c-18.jpg" width="380" height="674" alt=""><p class="think first" data-k="a0" style="--t: 24%">Он&nbsp;меня больше не&nbsp;хочет?</p><p class="think" data-k="a1" style="--t: 12%">Такая я&nbsp;ему не&nbsp;нужна?</p><p class="think" data-k="a2" style="--t: 36%">Тебе противно со&nbsp;мной?</p><p class="think" data-k="a3" style="--t: 48%">Мы&nbsp;теперь только мама и&nbsp;папа?</p><p class="think" data-k="a4" style="--t: 60%">Скажу «нет», и&nbsp;он&nbsp;уйдет?</p></figure>
+      <figure class="panel"><img src="img/c-11.jpg" width="624" height="1254" alt=""></figure>
+      <figure class="panel r"><img src="img/c-35.jpg" width="380" height="674" alt=""><p class="think" data-k="m0" style="--t: 40%">Она меня разлюбила?</p><p class="think" data-k="m1" style="--t: 14%">А&nbsp;что мне теперь можно?</p><p class="think" data-k="m2" style="--t: 26%">Тиме можно, а&nbsp;мне нет?</p><p class="think" data-k="m3" style="--t: 52%">Меня здесь любит только сын?</p><p class="think" data-k="m4" style="--t: 64%">Если дело не&nbsp;во&nbsp;мне, то&nbsp;в&nbsp;чем?</p></figure>
+    </div>
+    <div class="cover-text">
+      <p class="title">Мы&nbsp;стали соседями?</p>
+      <h1 class="chrome"><span>Первый в&nbsp;истории</span> <span class="red">полезный</span> <span>графический роман</span></h1>
+      <p class="lead">Как остаться любовниками, если стали родителями</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="block wrap" aria-labelledby="h-real">
+  <div class="split">
+    <h2 class="h2" id="h-real"><span class="mask"><span class="chrome">Основано на&nbsp;реальной истории одной пары</span></span></h2>
+    <div>
+      <p class="text ink" data-reveal>Аню и&nbsp;Максима (имена изменены) мы&nbsp;нашли среди читателей «Нет, это нормально». Они согласились рассказать нам историю своей жизни без&nbsp;прикрас: как познакомились, как ждали ребенка и&nbsp;как в&nbsp;<span class="nowrap">какой-то</span> момент каждый решил, что другой его разлюбил.</p>
+      <p class="text" data-reveal>Ничего необычного с&nbsp;ними не&nbsp;случилось. Так или&nbsp;почти так живут в&nbsp;первые годы с&nbsp;ребенком очень многие пары, только рассказывают об&nbsp;этом редко, даже друг другу. Мы&nbsp;сделали этот курс, чтобы помочь парам не&nbsp;стать соседями.</p>
+      <p class="text" data-reveal>Каждую главу сопровождает разбор врачей и&nbsp;психологов: почему с&nbsp;парой так случилось и&nbsp;что делать, если это происходит с&nbsp;вами.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap" aria-labelledby="h-thoughts">
+  <div class="split">
+    <h2 class="h2" id="h-thoughts"><span class="mask"><span class="chrome">Знакомые мысли?</span></span></h2>
+    <div>
+      <ul class="thoughts" id="thoughts">
+        <li>«Вдруг секс навредит ребенку?»</li>
+        <li>«Почему мне больно, если врач сказал, что все зажило?»</li>
+        <li>«Сижу в&nbsp;машине у&nbsp;дома и&nbsp;не&nbsp;хочу подниматься»</li>
+        <li>«Секса не&nbsp;хочется совсем. Со&nbsp;мной <span class="nowrap">что-то</span> не&nbsp;так?»</li>
+        <li>«К&nbsp;вечеру не&nbsp;хочется, чтобы меня <span class="nowrap">кто-то</span> касался»</li>
+        <li>«Что&nbsp;бы&nbsp;я&nbsp;ни&nbsp;сделал дома, все не&nbsp;так»</li>
+        <li>«Я&nbsp;все делаю сама, а&nbsp;он&nbsp;даже не&nbsp;замечает»</li>
+        <li>«Опять поругались <span class="nowrap">из-за</span>&nbsp;немытой кружки»</li>
+        <li>«Мы&nbsp;разговариваем только о&nbsp;подгузниках»</li>
+        <li>«С&nbsp;кем он&nbsp;переписывается по&nbsp;ночам?»</li>
+        <li>«В&nbsp;нашей кровати теперь трое»</li>
+      </ul>
+      <p class="answer" data-reveal>На&nbsp;каждую из&nbsp;них есть ответ.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap" aria-labelledby="h-facts">
+  <h2 class="h2" id="h-facts"><span class="mask"><span class="chrome">Ни&nbsp;одного совета «по&nbsp;опыту подруги»</span></span></h2>
+  <p class="text" data-reveal>Курс построен на&nbsp;доказательной медицине: каждый совет в&nbsp;разборах опирается на&nbsp;исследования, клинические рекомендации и&nbsp;мнение специалистов.</p>
+  <dl class="facts">
+    <div data-reveal><dt class="chrome" data-count="250">250</dt><dd>исследований. У&nbsp;каждого разбора свой список источников.</dd></div>
+    <div data-reveal><dt class="chrome" data-count="37">37</dt><dd>клинических рекомендаций и&nbsp;медицинских справочников.</dd></div>
+    <div data-reveal><dt class="chrome" data-count="51">51</dt><dd>эксперт, от&nbsp;акушеров-гинекологов до&nbsp;сексологов.</dd></div>
+  </dl>
+</section>
+
+<section class="block wrap" aria-labelledby="h-prolog" id="prolog">
+  <h2 class="h2" id="h-prolog"><span class="mask"><span class="chrome">Пролог</span></span></h2>
+  <div class="modes" role="tablist" aria-label="Пролог" hidden>
+    <button class="mode" type="button" role="tab" id="t-read" aria-controls="v-read" aria-selected="true">Читать</button>
+    <button class="mode" type="button" role="tab" id="t-listen" aria-controls="v-listen" aria-selected="false" tabindex="-1">Слушать</button>
+    <button class="mode" type="button" role="tab" id="t-watch" aria-controls="v-watch" aria-selected="false" tabindex="-1">Смотреть</button>
+    <button class="fold" type="button" aria-controls="read" aria-expanded="true">Свернуть</button>
+  </div>
+
+  <div class="view" id="v-read" role="tabpanel" aria-labelledby="t-read">
+    <div class="read" id="read">
+      <p class="intro">Почти девять лет назад, в&nbsp;феврале, Аня поцеловала Максима на&nbsp;эскалаторе станции «Чистые пруды». До&nbsp;этого они четыре часа просидели в&nbsp;кофейне на&nbsp;Чистопрудном бульваре, в&nbsp;двух шагах от&nbsp;метро, чтобы обсудить офис, который ее&nbsp;бюро проектировало для&nbsp;его банка, и&nbsp;не&nbsp;обсудили ни&nbsp;одной стены. На&nbsp;эскалаторе она встала на&nbsp;ступеньку выше, их&nbsp;глаза оказались на&nbsp;одной высоте, и&nbsp;лестница медленно везла их&nbsp;вниз, в&nbsp;теплый гул метро, а&nbsp;они смотрели друг на&nbsp;друга так, будто внизу ничего не&nbsp;было. Потом была однушка на&nbsp;Бауманской, где по&nbsp;выходным они не&nbsp;одевались до&nbsp;вечера и&nbsp;засыпали, переплетя ноги. Потом свадьба, ипотека, квартира у&nbsp;станции в&nbsp;получасе от&nbsp;Москвы и&nbsp;две полоски, которых оба ждали. В&nbsp;ноябре родился сын. Через одиннадцать месяцев они лежали в&nbsp;одной кровати спиной друг к&nbsp;другу, и&nbsp;каждый был уверен, что другой его разлюбил.</p>
+      <h3>11&nbsp;ноября, 3:40. Тиме без&nbsp;трех дней год</h3>
+      <p class="big chrome">В&nbsp;ночь, когда Аня Соколова впервые всерьез подумала о&nbsp;разводе, до&nbsp;первого дня рождения ее&nbsp;сына оставалось три дня.</p>
+      <figure class="still before"><img src="img/n-13.jpg" width="380" height="674" loading="lazy" alt="Аня кормит Тиму в темноте"></figure>
+      <p>Тима проснулся в&nbsp;3:10, в&nbsp;третий раз за&nbsp;ночь, и&nbsp;теперь сосал левую грудь с&nbsp;упорством человека, который отстаивает свое право: задремывал, вздрагивал и&nbsp;начинал снова. Аня сидела, подложив под&nbsp;спину две подушки, и&nbsp;не&nbsp;включала ночник. От&nbsp;света сын просыпался окончательно, и&nbsp;за&nbsp;одиннадцать месяцев она научилась жить в&nbsp;темноте, как живут в&nbsp;квартире, где давно знают каждый угол: менять подгузник, нащупывать соску, пить воду из&nbsp;бутылки на&nbsp;полу, плакать без&nbsp;звука.</p>
+      <p>Максим спал на&nbsp;своей половине лицом к&nbsp;стене. Одеяло он, как всегда, утянул к&nbsp;себе, и&nbsp;над&nbsp;краем торчало его плечо, широкое и&nbsp;чужое, как спинка кресла в&nbsp;зале ожидания.</p>
+      <figure class="still after"><img src="img/n-17.jpg" width="380" height="674" loading="lazy" alt="Плечо Максима над краем одеяла"></figure>
+      <p>Аня смотрела на&nbsp;это плечо и&nbsp;думала, что может жить без&nbsp;него.</p>
+      <p>Мысль приходила и&nbsp;раньше, после ссор, и&nbsp;к&nbsp;утру уходила, как уходит температура. Но&nbsp;в&nbsp;ту&nbsp;ночь они не&nbsp;ссорились. Вечером Максим спросил, купить&nbsp;ли&nbsp;завтра творог, она ответила «купи», и&nbsp;это был весь их&nbsp;разговор за&nbsp;день. Аня не&nbsp;злилась и&nbsp;не&nbsp;плакала. Она раскладывала будущее так&nbsp;же, как раскладывала смету для&nbsp;заказчика, по&nbsp;строчкам. Однушка в&nbsp;Ярославле, в&nbsp;соседнем доме с&nbsp;родителями. Мама по&nbsp;вечерам забирает Тиму на&nbsp;час. Никто не&nbsp;вздыхает, когда она в&nbsp;девять вечера говорит «я&nbsp;спать». Никто не&nbsp;ищет по&nbsp;всей квартире свои черные носки и&nbsp;не&nbsp;спрашивает про&nbsp;них таким голосом, будто у&nbsp;него украли паспорт.</p>
+      <figure class="still after"><img src="img/n-22.jpg" width="380" height="674" loading="lazy" alt="Черные носки у комода"></figure>
+      <p>Смета сошлась, и&nbsp;от&nbsp;этого Ане стало страшно. Тогда, на&nbsp;эскалаторе, она не&nbsp;поверила&nbsp;бы, что такая смета вообще может сойтись.</p>
+      <figure class="still before"><img src="img/n-24.jpg" width="380" height="674" loading="lazy" alt="Аня спит, уткнувшись Максиму в спину"></figure>
+      <p>В&nbsp;тот февральский вечер от&nbsp;его пальто пахло морозом. Потом, на&nbsp;Бауманской, она засыпала, уткнувшись носом ему между лопаток, где кожа пахла сильнее всего&nbsp;— хлебом и&nbsp;<span class="nowrap">чем-то</span> его собственным, и&nbsp;говорила, что по&nbsp;этому запаху найдет его в&nbsp;любой толпе. Теперь его спина была на&nbsp;расстоянии вытянутой руки, и&nbsp;так Аня не&nbsp;засыпала уже очень давно.</p>
+      <p>Было 3:40. Она запомнила время, как запоминают время аварии.</p>
+      <p>В&nbsp;3:52&nbsp;мигнул телефон на&nbsp;тумбочке Максима.</p>
+      <figure class="still after"><img src="img/n-26.jpg" width="380" height="674" loading="lazy" alt="Телефон светится на тумбочке Максима"></figure>
+      <p>Аня не&nbsp;собиралась смотреть. Она посмотрела, потому что это был единственный свет в&nbsp;комнате, а&nbsp;на&nbsp;свет в&nbsp;темноте смотрят все, даже мотыльки и&nbsp;жены. На&nbsp;экране стояло имя, «Вика», и&nbsp;начало сообщения: «Ты&nbsp;еще не&nbsp;спишь? Я&nbsp;опять…» Остальное не&nbsp;поместилось.</p>
+      <p>Экран погорел полминуты и&nbsp;погас. Тима отпустил грудь и&nbsp;уснул, раскинув руки, как человек, который сделал за&nbsp;ночь все, что мог. Аня не&nbsp;шевелилась.</p>
+      <p>Она знала, кто такая Вика. Коллега из&nbsp;соседнего отдела, двадцать девять лет. Максим упоминал ее&nbsp;раза три, всегда между делом, и&nbsp;поэтому Аня запомнила имя.</p>
+      <figure class="still before"><img src="img/n-30.jpg" width="380" height="674" loading="lazy" alt="Ящик тумбочки: крем и блистер таблеток"></figure>
+      <p>У&nbsp;Ани тоже была тайна. Она лежала в&nbsp;ящике тумбочки, под&nbsp;тюбиком крема для&nbsp;сосков: блистер таблеток, которые выписал психиатр. Максим про&nbsp;них не&nbsp;знал. Он&nbsp;не&nbsp;знал, что в&nbsp;первую зиму она месяц плакала каждый день и&nbsp;однажды ночью, на&nbsp;кормлении, поймала себя на&nbsp;мысли, что всем было&nbsp;бы&nbsp;лучше без&nbsp;нее. Он&nbsp;не&nbsp;знал, что от&nbsp;таблеток слезы ушли, а&nbsp;вместе с&nbsp;ними ушло и&nbsp;желание, тихо, как уходят гости, которых никто не&nbsp;провожает. Рассказать о&nbsp;первом было стыдно, о&nbsp;втором еще стыднее. Тело исправно делало свою работу: кормило, носило, не&nbsp;спало. В&nbsp;душе Аня теперь мылась быстро, как моют посуду, и&nbsp;в&nbsp;зеркало не&nbsp;смотрела.</p>
+      <figure class="still after"><img src="img/n-34.jpg" width="380" height="674" loading="lazy" alt="Аня после душа"></figure>
+      <p>Максим не&nbsp;спал.</p>
+      <figure class="still before"><img src="img/n-36.jpg" width="380" height="674" loading="lazy" alt="Максим притворяется спящим"></figure>
+      <p>Он&nbsp;проснулся вместе с&nbsp;сыном в&nbsp;3:10&nbsp;и&nbsp;лежал, отвернувшись, и&nbsp;старался дышать медленно и&nbsp;глубоко, как во&nbsp;сне. За&nbsp;этот год он&nbsp;снова научился притворяться спящим, хотя думал, что разучился еще в&nbsp;школе. Если повернуться, Аня скажет «спи, тебе на&nbsp;работу». Скажет устало и&nbsp;вежливо, и&nbsp;эта вежливость будет хуже крика.</p>
+      <p>По&nbsp;ее&nbsp;дыханию он&nbsp;знал, что она тоже не&nbsp;спит. Раньше зимой она совала ему под&nbsp;одеяло ледяные ступни, прямо на&nbsp;икры, и&nbsp;он&nbsp;ругался, но&nbsp;не&nbsp;отодвигался, пока они не&nbsp;отогреются. Весь этот год ее&nbsp;ноги оставались на&nbsp;ее&nbsp;половине.</p>
+      <p>Он&nbsp;слышал, как зажужжал телефон, и&nbsp;знал, кто пишет. Вика третью неделю писала ему по&nbsp;ночам: у&nbsp;нее была бессонница, у&nbsp;него сын. Они переписывались о&nbsp;сериалах, о&nbsp;начальнике и&nbsp;о&nbsp;гречке в&nbsp;столовой. И&nbsp;еще о&nbsp;том, о&nbsp;чем Максим не&nbsp;говорил никому.</p>
+      <figure class="still before"><img src="img/n-41.jpg" width="380" height="674" loading="lazy" alt="Максим в машине на подземной парковке"></figure>
+      <p>Вике он&nbsp;написал, что каждый вечер, вернувшись с&nbsp;работы, двадцать минут сидит в&nbsp;машине на&nbsp;подземной парковке, на&nbsp;месте 214, и&nbsp;не&nbsp;может заставить себя подняться домой. Не&nbsp;включает музыку, не&nbsp;открывает телефон. Сидит и&nbsp;смотрит на&nbsp;бетонную стену с&nbsp;номером, будто там написано <span class="nowrap">что-то</span> еще. Он&nbsp;написал, что дома все делает не&nbsp;так: не&nbsp;так держит сына, не&nbsp;так одевает, не&nbsp;так укачивает. Что на&nbsp;прошлой неделе наорал на&nbsp;стиральную машину, а&nbsp;потом сидел на&nbsp;полу в&nbsp;ванной и&nbsp;не&nbsp;понимал, кто этот человек.</p>
+      <figure class="still after"><img src="img/n-44.jpg" width="380" height="674" loading="lazy" alt="Максим на полу в ванной"></figure>
+      <figure class="still before"><img src="img/n-45.jpg" width="380" height="674" loading="lazy" alt="Максим читает ответ"></figure>
+      <p>Вика ответила: «Ты&nbsp;просто очень устал». Максим перечитал эти четыре слова раз десять. Никто не&nbsp;говорил ему этого целый год.</p>
+      <p>Жене он&nbsp;ничего такого не&nbsp;говорил. Мужчины не&nbsp;жалуются, мужчины решают. Только решать было нечего: то, что с&nbsp;ним происходило, не&nbsp;помещалось ни&nbsp;в&nbsp;одну таблицу, и&nbsp;от&nbsp;этого он&nbsp;злился еще сильнее.</p>
+      <p>Он&nbsp;лежал и&nbsp;думал, что жена его разлюбила. Когда он&nbsp;входил в&nbsp;комнату, она переставала улыбаться, как при&nbsp;начальнике. Он&nbsp;не&nbsp;помнил, когда она в&nbsp;последний раз обнимала его первой.</p>
+      <p>Хуже всего было то, что он&nbsp;ее&nbsp;хотел. Даже сейчас, в&nbsp;четвертом часу, после трех побудок, он&nbsp;помнил родинку у&nbsp;нее под&nbsp;левой лопаткой, которую она сама никогда не&nbsp;видела, и&nbsp;ему было стыдно, будто он&nbsp;хочет чужую жену. Он&nbsp;вытянул руку поверх одеяла, ладонью вниз, у&nbsp;самого края своей половины.</p>
+      <figure class="still after"><img src="img/n-47.jpg" width="380" height="674" loading="lazy" alt="Ладонь Максима на краю его половины"></figure>
+      <p>Между ними на&nbsp;кровати было сантиметров сорок. До&nbsp;утра ни&nbsp;один из&nbsp;них эти сорок сантиметров не&nbsp;пересек.</p>
+      <p>В&nbsp;6:15&nbsp;зазвонил будильник. Максим выключил его с&nbsp;первой ноты, оделся в&nbsp;темноте и&nbsp;наклонился над&nbsp;сыном. Тима спал на&nbsp;спине, закинув руки за&nbsp;голову, <span class="nowrap">точь-в-точь</span> как спал сам Максим. Максим поцеловал его в&nbsp;макушку, теплую и&nbsp;пахнущую молоком. Жену он&nbsp;целовать не&nbsp;стал, чтобы не&nbsp;разбудить.</p>
+      <figure class="still after"><img src="img/n-49.jpg" width="380" height="674" loading="lazy" alt="Максим целует спящего Тиму"></figure>
+      <p>Аня слышала, как хлопнула дверь и&nbsp;загудел лифт. Она дождалась, пока гул стихнет, взяла телефон и&nbsp;набрала в&nbsp;поиске: «как понять, что муж изменяет».</p>
+      <figure class="still after"><img src="img/n-52.jpg" width="380" height="674" loading="lazy" alt="Аня набирает поисковый запрос"></figure>
+      <p>Через три дня Тиме исполнялся год. Торт с&nbsp;большой голубой единицей свекровь заказала еще в&nbsp;октябре.</p>
+      <figure class="still after"><img src="img/n-53.jpg" width="380" height="674" loading="lazy" alt="Торт с голубой единицей"></figure>
+    </div>
+  </div>
+
+  <div class="view" id="v-listen" role="tabpanel" aria-labelledby="t-listen">
+    <p class="note">Аудиоверсия пролога, 7:52.</p>
+    <audio controls preload="none" src="media/prolog.mp3"></audio>
+  </div>
+
+  <div class="view" id="v-watch" role="tabpanel" aria-labelledby="t-watch">
+    <p class="note">Видеоверсия пролога, 7:52.</p>
+    <video controls playsinline preload="none" poster="img/prolog-poster.jpg" data-src="media/prolog-video.mp4" width="540" height="960"></video>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-inside">
+  <div class="wrap">
+    <h2 class="h2" id="h-inside"><span class="mask"><span class="chrome">Что внутри</span></span></h2>
+    <p class="text ink" data-reveal>Как Аня и&nbsp;Максим дошли до&nbsp;этой ночи и&nbsp;что было после нее, рассказывает роман.</p>
+  </div>
+  <div class="ribbon">
+    <div class="track">
+      <img src="img/n-12.jpg" width="380" height="674" loading="lazy" alt="Дом ночью">
+      <img src="img/n-14.jpg" width="380" height="674" loading="lazy" alt="Ночник, вода и соска">
+      <img src="img/n-15.jpg" width="380" height="674" loading="lazy" alt="Ночная кухня">
+      <img src="img/n-16.jpg" width="380" height="674" loading="lazy" alt="Аня смотрит на Максима">
+      <img src="img/n-20.jpg" width="380" height="674" loading="lazy" alt="Аня за кухонным столом">
+      <img src="img/n-21.jpg" width="380" height="674" loading="lazy" alt="Вид из окна на пруд">
+      <img src="img/n-25.jpg" width="380" height="674" loading="lazy" alt="Рука Ани на одеяле">
+      <img src="img/n-27.jpg" width="380" height="674" loading="lazy" alt="Аня заметила телефон">
+      <img src="img/n-29.jpg" width="380" height="674" loading="lazy" alt="Пустой офис">
+      <img src="img/n-32.jpg" width="380" height="674" loading="lazy" alt="Аня у окна">
+      <img src="img/n-33.jpg" width="380" height="674" loading="lazy" alt="Аня с Тимой в дверях">
+      <img src="img/n-39.jpg" width="380" height="674" loading="lazy" alt="По разные стороны кровати">
+      <img src="img/n-40.jpg" width="380" height="674" loading="lazy" alt="Максим читает переписку на кухне">
+      <img src="img/n-43.jpg" width="380" height="674" loading="lazy" alt="Максим с Тимой на руках">
+      <img src="img/n-46.jpg" width="380" height="674" loading="lazy" alt="Максим за ноутбуком">
+      <img src="img/n-48.jpg" width="380" height="674" loading="lazy" alt="Тима в кроватке">
+      <img src="img/n-12.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-14.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-15.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-16.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-20.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-21.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-25.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-27.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-29.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-32.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-33.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-39.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-40.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-43.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-46.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+      <img src="img/n-48.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="inside-list">
+      <li>Роман «Мы&nbsp;стали соседями?» целиком: текстом, в&nbsp;картинках и&nbsp;в&nbsp;аудио.</li>
+      <li>Разбор врачей и&nbsp;психологов после каждой главы, его тоже можно слушать.</li>
+      <li>Бонус: бесплатная первая консультация психолога Балансити стоимостью 5&nbsp;000&nbsp;₽, прийти можно вдвоем. Балансити&nbsp;— онлайн-сервис детских, подростковых и&nbsp;семейных психологов, туда попадает один кандидат из&nbsp;пятидесяти.</li>
+      <li>Доступ бессрочный, подписки нет.</li>
+    </ul>
+    <a class="give" href="#gift">Подарить курс</a>
+  </div>
+</section>
+
+<section class="block wrap" aria-labelledby="h-faq">
+  <h2 class="h2" id="h-faq"><span class="mask"><span class="chrome">Вопросы</span></span></h2>
+  <div class="qa">
+    <details><summary>Мы&nbsp;только ждем ребенка. Не&nbsp;рано?</summary><p>Нет. Многое начинается еще в&nbsp;беременность: страх навредить ребенку, ссоры о&nbsp;том, кто будет вставать ночью. О&nbsp;таком проще договориться заранее.</p></details>
+    <details><summary>Ребенку уже два года. Не&nbsp;поздно?</summary><p>Нет. Много разборов о&nbsp;жизни после первого года: желание, которое не&nbsp;возвращается, ссоры <span class="nowrap">из-за</span>&nbsp;мелочей, совместный сон, второй ребенок.</p></details>
+    <details><summary>Это мне или&nbsp;мужу?</summary><p>Обоим. Роман написан и&nbsp;ее&nbsp;глазами, и&nbsp;его, а&nbsp;в&nbsp;каждом разборе есть страница «Для&nbsp;него», ее&nbsp;можно переслать мужу целиком.</p></details>
+    <details><summary>А&nbsp;послушать можно?</summary><p>Да. Озвучен весь курс: и&nbsp;роман, и&nbsp;разборы.</p></details>
+    <details><summary>Насколько это откровенно?</summary><p>Курс 18+. О&nbsp;сексе мы&nbsp;пишем прямо и&nbsp;без&nbsp;стыдливых слов, но&nbsp;без&nbsp;пошлости.</p></details>
+    <details><summary>Это заменит врача или&nbsp;психолога?</summary><p>Нет. В&nbsp;каждом разборе сказано, когда идти к&nbsp;врачу и&nbsp;к&nbsp;какому, а&nbsp;первая консультация психолога Балансити идет к&nbsp;курсу в&nbsp;подарок.</p></details>
+    <details><summary>Хочу подарить курс?</summary><p>Для&nbsp;этого есть ссылка «Подарить курс». Хороший подарок паре, которая ждет ребенка: про&nbsp;секс после родов им&nbsp;вряд&nbsp;ли&nbsp;расскажет <span class="nowrap">кто-то</span> еще.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Курс издания «Нет, это нормально» и&nbsp;сервиса психологической помощи Балансити, 18+.</p>
+    <p class="legal"><a href="https://n-e-n.ru/oferta/">Оферта</a><a href="https://n-e-n.ru/privacy/">Политика конфиденциальности</a></p>
+  </div>
+</footer>
+
+<div class="buy">
+  <a class="btn" href="#buy">Купить за&nbsp;7&nbsp;000&nbsp;₽</a>
+  <a class="gift" href="#gift">Подарить курс</a>
+</div>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = 'IntersectionObserver' in window;
+
+  /* проявление заголовков и текста */
+  var revealables = document.querySelectorAll('.mask, [data-reveal]');
+  if (io && !reduce) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    revealables.forEach(function (el) { ro.observe(el); });
+  } else {
+    revealables.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* обложка: кадр расходится по середине, когда начинаешь листать */
+  var cover = document.querySelector('.cover');
+  if (!reduce) {
+    var ticking = false;
+    var max = innerWidth >= 900 ? 22 : 16;
+    function split() {
+      ticking = false;
+      var p = Math.min(1, Math.max(0, scrollY / (cover.offsetHeight * 0.6)));
+      cover.style.setProperty('--split', (p * max).toFixed(2));
+    }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(split); } }, { passive: true });
+    addEventListener('resize', function () { max = innerWidth >= 900 ? 22 : 16; split(); });
+  }
+
+  /* обложка: пять сомнений Ани на ее кадре, пять сомнений Максима на его, потом оба и название */
+  if (!reduce) {
+    var steps = [];
+    for (var k = 0; k < 5; k++) steps.push({ f: 's1', t: 'a' + k, ms: 2600 });
+    for (k = 0; k < 5; k++) steps.push({ f: 's2', t: 'm' + k, ms: 2600 });
+    steps.push({ f: 's3', t: null, ms: 5200 });
+    var step = -1, timer2 = null;
+    function go() {
+      step = (step + 1) % steps.length;
+      var st = steps[step];
+      cover.classList.add('run');
+      cover.querySelectorAll('.shot').forEach(function (img) { img.classList.toggle('on', img.classList.contains(st.f)); });
+      cover.querySelectorAll('.think.on').forEach(function (el) { el.classList.remove('on'); });
+      if (st.t) setTimeout(function () { cover.querySelectorAll('[data-k="' + st.t + '"]').forEach(function (el) { el.classList.add('on'); }); }, 350);
+      cover.classList.toggle('lit', !st.t);
+      timer2 = setTimeout(go, st.ms);
+    }
+    function play() { if (!timer2) go(); }
+    function hold() { if (!timer2) return; clearTimeout(timer2); timer2 = null; step = (step - 1 + steps.length) % steps.length; }
+    if (io) new IntersectionObserver(function (es) { es[0].isIntersecting ? play() : hold(); }).observe(cover);
+    else play();
+  }
+
+  /* перелив: блик едет по буквам вместе с прокруткой */
+  if (!reduce) {
+    var chromes = Array.prototype.filter.call(document.querySelectorAll('.chrome'), function (el) { return !el.closest('.cover'); });
+    var sTick = false;
+    function shine() {
+      sTick = false;
+      var vh = innerHeight;
+      chromes.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = 1 - Math.min(Math.max((r.top + r.height / 2) / vh, 0), 1);
+        el.style.setProperty('--shine', (0.1 + p * 0.8).toFixed(3));
+      });
+    }
+    addEventListener('scroll', function () { if (!sTick) { sTick = true; requestAnimationFrame(shine); } }, { passive: true });
+    shine();
+  }
+
+  /* знакомые мысли: по одной, как уведомление ночью */
+  var list = document.getElementById('thoughts');
+  if (list && !reduce) {
+    var items = list.querySelectorAll('li'), i = -1, timer = null;
+    function next() {
+      if (i >= 0) { items[i].classList.remove('on'); items[i].classList.add('off'); }
+      var prev = i; i = (i + 1) % items.length;
+      setTimeout(function () { if (prev >= 0) items[prev].classList.remove('off'); }, 700);
+      items[i].classList.add('on');
+      list.classList.add('lit');
+      setTimeout(function () { list.classList.remove('lit'); }, 900);
+    }
+    function start() { if (!timer) { next(); timer = setInterval(next, 2800); } }
+    function stop() { clearInterval(timer); timer = null; }
+    if (io) new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(list);
+    else start();
+  }
+
+  /* цифры набегают */
+  var nums = document.querySelectorAll('[data-count]');
+  if (io && !reduce) {
+    var no = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        no.unobserve(e.target);
+        var el = e.target, to = +el.dataset.count, t0 = null;
+        function step(t) {
+          if (!t0) t0 = t;
+          var k = Math.min(1, (t - t0) / 1400), v = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(to * v);
+          if (k < 1) requestAnimationFrame(step);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (n) { no.observe(n); });
+  }
+
+  /* одна ссылка «Подарить курс» на экране */
+  var give = document.querySelector('.give'), bar = document.querySelector('.buy');
+  if (io && give) new IntersectionObserver(function (es) { bar.classList.toggle('quiet', es[0].isIntersecting); }).observe(give);
+
+  /* пролог: читать, слушать, смотреть */
+  var fold = document.querySelector('.fold');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.mode'));
+  document.querySelector('.modes').hidden = false;
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panel.hidden = !on;
+      if (!on) panel.querySelectorAll('audio, video').forEach(function (m) { m.pause(); });
+    });
+    fold.hidden = tab.id !== 't-read';
+    if (tab.id === 't-watch') {
+      var v = document.querySelector('#v-watch video');
+      if (!v.getAttribute('src')) v.src = v.dataset.src;
+    }
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(k + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  show(tabs[0]);
+
+  /* десктоп: кадры на поле справа не наезжают друг на друга */
+  var stills = Array.prototype.slice.call(document.querySelectorAll('.still'));
+  var wide = matchMedia('(min-width: 900px)');
+  function place() {
+    stills.forEach(function (f) { f.classList.remove('skip'); });
+    if (!wide.matches) return;
+    var last = -Infinity;
+    stills.forEach(function (f) {
+      var r = f.getBoundingClientRect();
+      if (!r.height) return;
+      if (r.top < last + 32) f.classList.add('skip');
+      else last = r.bottom;
+    });
+  }
+  place();
+  addEventListener('load', place);
+  addEventListener('resize', place);
+  if (document.fonts) document.fonts.ready.then(place);
+
+  /* пролог можно свернуть и развернуть */
+  var read = document.getElementById('read');
+  fold.addEventListener('click', function () {
+    var open = fold.getAttribute('aria-expanded') === 'true';
+    read.hidden = open;
+    if (!open) place();
+    fold.setAttribute('aria-expanded', String(!open));
+    fold.textContent = open ? 'Развернуть' : 'Свернуть';
+    if (open) {
+      var top = document.getElementById('prolog').getBoundingClientRect().top;
+      if (top < 0) scrollBy(0, top);
+    }
+  });
+})();
+</script>
+</body>
+</html>
