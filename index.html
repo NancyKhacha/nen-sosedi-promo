@@ -92,11 +92,11 @@ a { color: inherit; text-underline-offset: 0.16em; text-decoration-thickness: 1p
 .gift:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
 
 /* ---------- Блоки: колонка по левому краю, оформление с обложек Warner ---------- */
-.sec { padding: 104px var(--gutter) 0; }
+.sec { padding: 64px var(--gutter) 0; }
 .sec > * { max-width: 40rem; margin-inline: auto; }
-main > .sec:first-child { padding-top: 64px; }
+main > .sec:first-child { padding-top: 48px; }
 /* двойная хромовая линейка, толстая и тонкая, как полоса над рубрикой на обложке */
-.sec::before { content: ""; display: block; max-width: 40rem; height: 8px; margin: 0 auto 28px; background: linear-gradient(90deg, var(--chrome-lo), var(--chrome-hi) 35%, var(--chrome-mid) 70%, var(--chrome-lo)) top / 100% 3px no-repeat, linear-gradient(90deg, var(--chrome-lo), var(--chrome-hi) 35%, var(--chrome-mid) 70%, var(--chrome-lo)) bottom / 100% 1px no-repeat; }
+.sec::before { content: ""; display: block; max-width: 40rem; height: 8px; margin: 0 auto 56px; background: linear-gradient(90deg, var(--chrome-lo), var(--chrome-hi) 35%, var(--chrome-mid) 70%, var(--chrome-lo)) top / 100% 3px no-repeat, linear-gradient(90deg, var(--chrome-lo), var(--chrome-hi) 35%, var(--chrome-mid) 70%, var(--chrome-lo)) bottom / 100% 1px no-repeat; }
 /* заголовок раздела: узкие капсы на всю колонку, как имя автора */
 .h2 { font: 800 44px/0.96 var(--head); text-transform: uppercase; letter-spacing: -0.02em; }
 .copy { margin-top: 28px; }
@@ -133,9 +133,8 @@ main > .sec:first-child { padding-top: 64px; }
 
 /* ---------- Что внутри: предложение в тонкой рамке, как название на обложке ---------- */
 .hook { margin-top: 28px; font: 600 24px/1.3 var(--head); color: var(--hi-text); }
-.offer { list-style: none; margin-top: 36px; padding: 28px 24px; display: grid; gap: 28px; box-shadow: inset 0 0 0 1px var(--chrome-mid); }
-.offer b { display: block; font: 700 22px/1.25 var(--head); color: var(--hi-text); }
-.offer span { display: block; margin-top: 8px; color: var(--soft); }
+.offer { list-style: none; margin-top: 32px; padding: 0; display: grid; gap: 20px; }
+.offer li { color: var(--ink); }
 .sec > .ribbon { max-width: none; margin: 64px calc(-1 * var(--gutter)) 0; overflow: hidden; }
 .track { display: flex; gap: 12px; width: max-content; }
 .track img { height: 240px; width: auto; aspect-ratio: 380 / 674; object-fit: cover; border-radius: 2px; }
@@ -215,8 +214,9 @@ footer > * { max-width: 40rem; margin-inline: auto; }
   .buy { left: auto; right: 0; bottom: 0; padding: 0 40px 32px; gap: 16px; background: none; }
   .btn { flex: none; padding-inline: 40px; min-height: 56px; }
   .gift { min-height: 56px; padding-inline: 28px; }
-  .sec { padding-top: 160px; }
-  main > .sec:first-child { padding-top: 120px; }
+  .sec { padding-top: 96px; }
+  .sec::before { margin-bottom: 88px; }
+  main > .sec:first-child { padding-top: 96px; }
   .sec > *, .sec::before, footer > * { max-width: 44rem; }
   .h2 { font-size: 72px; }
   .copy { margin-top: 36px; }
@@ -229,8 +229,6 @@ footer > * { max-width: 40rem; margin-inline: auto; }
   .still img { aspect-ratio: auto; }
   .still.skip { display: none; }
   .hook { font-size: 30px; }
-  .offer { padding: 40px; gap: 32px; }
-  .offer b { font-size: 26px; }
   .track img { height: 360px; }
   .view video { max-width: 400px; }
   footer { padding-top: 160px; }
@@ -340,10 +338,10 @@ footer > * { max-width: 40rem; margin-inline: auto; }
   <h2 class="h2" id="h-inside"><span class="mask"><span class="chrome">Что внутри</span></span></h2>
   <p class="hook" data-reveal>Как Аня и&nbsp;Максим дошли до&nbsp;этой ночи и&nbsp;что было после нее, рассказывает роман.</p>
   <ul class="offer">
-    <li data-reveal><b>Роман «Мы&nbsp;стали соседями?» целиком:</b><span>текстом, в&nbsp;картинках и&nbsp;в&nbsp;аудио.</span></li>
-    <li data-reveal><b>Разбор врачей и&nbsp;психологов после каждой главы,</b><span>его тоже можно слушать.</span></li>
-    <li data-reveal><b>Бонус: бесплатная первая консультация психолога Балансити стоимостью 5&nbsp;000&nbsp;₽, прийти можно вдвоем.</b><span>Балансити&nbsp;— онлайн-сервис детских, подростковых и&nbsp;семейных психологов, туда попадает один кандидат из&nbsp;пятидесяти.</span></li>
-    <li data-reveal><b>Доступ бессрочный, подписки нет.</b></li>
+    <li data-reveal>Роман «Мы&nbsp;стали соседями?» целиком: текстом, в&nbsp;картинках и&nbsp;в&nbsp;аудио.</li>
+    <li data-reveal>Разбор врачей и&nbsp;психологов после каждой главы, его тоже можно слушать.</li>
+    <li data-reveal>Бонус: бесплатная первая консультация психолога Балансити стоимостью 5&nbsp;000&nbsp;₽, прийти можно вдвоем. Балансити&nbsp;— онлайн-сервис детских, подростковых и&nbsp;семейных психологов, туда попадает один кандидат из&nbsp;пятидесяти.</li>
+    <li data-reveal>Доступ бессрочный, подписки нет.</li>
   </ul>
   <div class="ribbon">
     <div class="track">
@@ -474,7 +472,7 @@ footer > * { max-width: 40rem; margin-inline: auto; }
 
 <div class="buy">
   <a class="btn" href="#buy">Купить за&nbsp;7&nbsp;000&nbsp;₽</a>
-  <a class="gift" href="#gift">Подарить курс</a>
+  <a class="gift" href="#gift">Подарить</a>
 </div>
 
 <script>
