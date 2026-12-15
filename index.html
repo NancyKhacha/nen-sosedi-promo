@@ -85,19 +85,21 @@ a { color: inherit; text-underline-offset: 0.16em; text-decoration-thickness: 1p
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
 .btn[aria-disabled="true"], .mode:disabled { opacity: 0.5; cursor: not-allowed; }
-.gift, .give { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 20px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--chrome); color: var(--ink); font: 700 17px/22px var(--head); text-decoration: none; white-space: nowrap; transition: background-color 150ms, opacity 300ms; }
+.gift { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 20px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--chrome); color: var(--ink); font: 700 17px/22px var(--head); text-decoration: none; white-space: nowrap; transition: background-color 150ms, opacity 300ms; }
 .gift { flex: none; }
-.gift:hover, .give:hover { background: var(--glass); }
-.gift:active, .give:active { transform: translateY(1px); }
-.gift:focus-visible, .give:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
-/* когда на экране кнопка «Подарить курс» под составом, вторую в плавающей панели прячем */
-.buy.quiet .gift { opacity: 0; pointer-events: none; }
+.gift:hover { background: var(--glass); }
+.gift:active { transform: translateY(1px); }
+.gift:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
 
-/* ---------- Блоки: одна ось по центру, как на обложке ---------- */
-.sec { padding: 96px var(--gutter) 0; text-align: center; }
-main > .sec:first-child { padding-top: 56px; }
-.h2 { max-width: 13em; margin-inline: auto; font: 800 36px/1.04 var(--head); text-transform: uppercase; letter-spacing: -0.005em; }
-.copy { max-width: 32rem; margin: 28px auto 0; }
+/* ---------- Блоки: колонка по левому краю, оформление с обложек Warner ---------- */
+.sec { padding: 104px var(--gutter) 0; }
+.sec > * { max-width: 40rem; margin-inline: auto; }
+main > .sec:first-child { padding-top: 64px; }
+/* двойная хромовая линейка, толстая и тонкая, как полоса над рубрикой на обложке */
+.sec::before { content: ""; display: block; max-width: 40rem; height: 8px; margin: 0 auto 28px; background: linear-gradient(90deg, var(--chrome-lo), var(--chrome-hi) 35%, var(--chrome-mid) 70%, var(--chrome-lo)) top / 100% 3px no-repeat, linear-gradient(90deg, var(--chrome-lo), var(--chrome-hi) 35%, var(--chrome-mid) 70%, var(--chrome-lo)) bottom / 100% 1px no-repeat; }
+/* заголовок раздела: узкие капсы на всю колонку, как имя автора */
+.h2 { font: 800 44px/0.96 var(--head); text-transform: uppercase; letter-spacing: -0.02em; }
+.copy { margin-top: 28px; }
 .copy p { color: var(--soft); }
 .copy p:first-child { color: var(--ink); }
 .copy p + p { margin-top: 16px; }
@@ -112,46 +114,29 @@ main > .sec:first-child { padding-top: 56px; }
   .js [data-reveal].in { opacity: 1; transform: none; }
 }
 
-/* ---------- Знакомые мысли: крупный курсив, по одной ---------- */
-.thoughts { list-style: none; max-width: 22rem; margin: 32px auto 0; padding: 0; display: grid; gap: 16px; }
+/* ---------- Знакомые мысли: курсив, как отзыв на задней обложке ---------- */
+.thoughts { list-style: none; margin-top: 32px; padding: 0; display: grid; gap: 14px; }
 .thoughts li { font: italic 500 22px/1.3 var(--head); color: var(--ink); }
-.answer { margin-top: 36px; font: 700 22px/1.3 var(--head); color: var(--hi-text); }
+.answer { margin-top: 32px; font: 700 22px/1.3 var(--head); color: var(--hi-text); }
 @media (prefers-reduced-motion: no-preference) {
-  .js .thoughts { position: relative; display: block; height: 5.4em; max-width: 20rem; font-size: 26px; }
-  .js .thoughts li { position: absolute; left: 0; right: 0; top: 50%; font-size: 26px; opacity: 0; transform: translateY(-40%); transition: opacity 600ms ease 300ms, transform 800ms var(--ease) 300ms; }
-  .js .thoughts li.on { opacity: 1; transform: translateY(-50%); }
-  .js .thoughts li.off { opacity: 0; transform: translateY(-60%); transition: opacity 300ms ease-out, transform 300ms ease-out; }
+  .js .thoughts { position: relative; display: block; height: 4.2em; font-size: 28px; }
+  .js .thoughts li { position: absolute; left: 0; right: 0; top: 0; font-size: 28px; opacity: 0; transform: translateY(10px); transition: opacity 600ms ease 300ms, transform 800ms var(--ease) 300ms; }
+  .js .thoughts li.on { opacity: 1; transform: none; }
+  .js .thoughts li.off { opacity: 0; transform: translateY(-10px); transition: opacity 300ms ease-out, transform 300ms ease-out; }
 }
 
 /* ---------- Цифры ---------- */
-.facts { max-width: 60rem; margin: 44px auto 0; display: grid; gap: 40px; }
-.facts div { display: grid; gap: 8px; justify-items: center; }
-.facts dt { font: 800 84px/0.95 var(--head); font-variant-numeric: tabular-nums; }
-.facts dd { margin: 0; max-width: 17rem; color: var(--soft); }
+.facts { margin-top: 40px; display: grid; gap: 32px; }
+.facts div { display: grid; gap: 6px; }
+.facts dt { font: 800 88px/0.92 var(--head); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.facts dd { margin: 0; max-width: 20rem; color: var(--soft); }
 
-/* ---------- Пролог романа ---------- */
-.modes { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 24px; padding-block: 8px; background: var(--bg); }
-.mode, .fold { min-height: 44px; padding: 0; border: 0; background: none; font: 600 17px/24px var(--head); color: var(--faint); cursor: pointer; transition: color 150ms; }
-.mode:hover, .fold:hover, .mode[aria-selected="true"] { color: var(--hi-text); }
-.fold { margin-left: 8px; font: italic 500 16px/24px var(--head); }
-.fold[hidden] { display: none; }
-.mode:focus-visible, .fold:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
-.view { max-width: 36rem; margin: 24px auto 0; }
-.read { position: relative; text-align: left; }
-.read p { margin-top: 16px; color: var(--ink); }
-.read p:first-child { margin-top: 0; }
-.read .intro { font-style: italic; color: var(--soft); }
-.read h3 { margin-top: 40px; font: 700 20px/26px var(--head); color: var(--ink); }
-.read .big { margin-top: 20px; font: 700 28px/1.2 var(--head); }
-.still { width: 64%; margin: 32px auto; }
-.still img { width: 100%; height: auto; border-radius: 2px; }
-.note { margin-bottom: 16px; color: var(--soft); }
-.view audio { width: 100%; color-scheme: dark; }
-.view video { width: 100%; height: auto; max-width: 360px; aspect-ratio: 9 / 16; margin-inline: auto; border-radius: 3px; background: var(--deep); }
-
-/* ---------- Что внутри: предложение ---------- */
-.hook { max-width: 22em; margin: 28px auto 0; font: 600 24px/1.3 var(--head); color: var(--hi-text); }
-.ribbon { margin-top: 44px; overflow: hidden; }
+/* ---------- Что внутри: предложение в тонкой рамке, как название на обложке ---------- */
+.hook { margin-top: 28px; font: 600 24px/1.3 var(--head); color: var(--hi-text); }
+.offer { list-style: none; margin-top: 36px; padding: 28px 24px; display: grid; gap: 28px; box-shadow: inset 0 0 0 1px var(--chrome-mid); }
+.offer b { display: block; font: 700 22px/1.25 var(--head); color: var(--hi-text); }
+.offer span { display: block; margin-top: 6px; color: var(--soft); }
+.sec > .ribbon { max-width: none; margin: 64px calc(-1 * var(--gutter)) 0; overflow: hidden; }
 .track { display: flex; gap: 12px; width: max-content; }
 .track img { height: 240px; width: auto; aspect-ratio: 380 / 674; object-fit: cover; border-radius: 2px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -163,14 +148,31 @@ main > .sec:first-child { padding-top: 56px; }
   .track [aria-hidden="true"] { display: none; }
 }
 @keyframes drift { to { transform: translateX(calc(-50% - 6px)); } }
-.offer { list-style: none; max-width: 32rem; margin: 52px auto 0; padding: 0; display: grid; gap: 36px; }
-.offer b { display: block; font: 700 24px/1.25 var(--head); color: var(--hi-text); text-wrap: balance; }
-.offer span { display: block; margin-top: 8px; color: var(--soft); }
-.give { margin-top: 48px; }
+
+/* ---------- Пролог романа ---------- */
+.intro { margin-top: 28px; font-style: italic; color: var(--soft); }
+.modes { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 20px; margin-top: 20px; padding-block: 8px; background: var(--bg); }
+.mode, .fold { min-height: 44px; padding: 0; border: 0; background: none; font: 600 17px/24px var(--head); color: var(--faint); cursor: pointer; transition: color 150ms; }
+.mode:hover, .fold:hover, .mode[aria-selected="true"] { color: var(--hi-text); }
+.fold { margin-left: auto; font: italic 500 16px/24px var(--head); }
+.fold[hidden] { display: none; }
+.mode:focus-visible, .fold:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
+.view { margin-top: 20px; }
+.read { position: relative; }
+.read p { margin-top: 16px; color: var(--ink); }
+.read h3 { margin-top: 12px; font: 700 20px/26px var(--head); color: var(--ink); }
+.read .big { margin-top: 20px; font: 700 28px/1.2 var(--head); }
+/* на телефоне кадры квадратные и их меньше */
+.still { margin: 28px 0; }
+.still img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: var(--pos, 50% 45%); border-radius: 2px; }
+.still.m-hide { display: none; }
+.note { margin-bottom: 16px; color: var(--soft); }
+.view audio { width: 100%; color-scheme: dark; }
+.view video { width: 100%; height: auto; max-width: 360px; aspect-ratio: 9 / 16; border-radius: 3px; background: var(--deep); }
 
 /* ---------- Вопросы ---------- */
-.qa { max-width: 34rem; margin: 32px auto 0; }
-.qa details + details { margin-top: 8px; }
+.qa { margin-top: 24px; }
+.qa details + details { margin-top: 4px; }
 .qa summary { list-style: none; cursor: pointer; padding: 12px 0; font: 600 20px/1.35 var(--text); color: var(--ink); transition: color 150ms; }
 .qa summary::-webkit-details-marker { display: none; }
 .qa summary::after { content: "\00a0\00a0+"; display: inline; color: var(--chrome-mid); font-weight: 400; }
@@ -179,9 +181,9 @@ main > .sec:first-child { padding-top: 56px; }
 .qa summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
 .qa details p { padding-bottom: 16px; color: var(--soft); }
 
-footer { padding: 96px var(--gutter) calc(var(--bar) + 40px); text-align: center; color: var(--soft); font: 400 15px/24px var(--text); }
-footer p { max-width: 30rem; margin-inline: auto; }
-.legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-top: 12px; }
+footer { padding: 104px var(--gutter) calc(var(--bar) + 40px); color: var(--soft); font: 400 15px/24px var(--text); }
+footer > * { max-width: 40rem; margin-inline: auto; }
+.legal { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
 .legal a { padding-block: 8px; transition: color 150ms; }
 .legal a:hover { color: var(--ink); }
 .legal a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
@@ -215,27 +217,27 @@ footer p { max-width: 30rem; margin-inline: auto; }
   .gift { min-height: 56px; padding-inline: 28px; }
   .sec { padding-top: 160px; }
   main > .sec:first-child { padding-top: 120px; }
-  .h2 { font-size: 56px; }
+  .sec > *, .sec::before, footer > * { max-width: 44rem; }
+  .h2 { font-size: 72px; }
   .copy { margin-top: 36px; }
-  .js .thoughts, .js .thoughts li { font-size: 38px; }
-  .js .thoughts { max-width: 34rem; height: 4.2em; }
+  .js .thoughts, .js .thoughts li { font-size: 40px; }
   .answer { font-size: 28px; }
-  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
   .facts dt { font-size: 112px; }
   .read .big { font-size: 34px; }
-  .still { position: absolute; left: calc(100% + 72px); width: 220px; margin: 0; }
-  .still.before { margin-top: 8px; }
-  .still.after { transform: translateY(-100%); margin-top: -8px; }
+  .still, .still.m-hide { display: block; position: absolute; left: calc(100% + 72px); width: 220px; margin: 0; }
+  .still img { aspect-ratio: auto; }
   .still.skip { display: none; }
   .hook { font-size: 30px; }
+  .offer { padding: 40px; gap: 32px; }
+  .offer b { font-size: 26px; }
   .track img { height: 360px; }
-  .offer b { font-size: 28px; }
   .view video { max-width: 400px; }
   footer { padding-top: 160px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .half.l, .half.r, .panel.l, .panel.r { transform: none; }
-  .btn, .gift, .give, .mode, .fold { transition: none; }
+  .btn, .gift, .mode, .fold { transition: none; }
 }
 </style>
 <script>document.documentElement.classList.add('js');</script>
@@ -334,77 +336,15 @@ footer p { max-width: 30rem; margin-inline: auto; }
   </dl>
 </section>
 
-<section class="sec" aria-labelledby="h-prolog" id="prolog">
-  <h2 class="h2" id="h-prolog"><span class="mask"><span class="chrome">Пролог романа</span></span></h2>
-  <div class="modes" role="tablist" aria-label="Пролог романа" hidden>
-    <button class="mode" type="button" role="tab" id="t-read" aria-controls="v-read" aria-selected="true">Читать</button>
-    <button class="mode" type="button" role="tab" id="t-listen" aria-controls="v-listen" aria-selected="false" tabindex="-1">Слушать</button>
-    <button class="mode" type="button" role="tab" id="t-watch" aria-controls="v-watch" aria-selected="false" tabindex="-1">Смотреть</button>
-    <button class="fold" type="button" aria-controls="read" aria-expanded="true">Свернуть</button>
-  </div>
-
-  <div class="view" id="v-read" role="tabpanel" aria-labelledby="t-read">
-    <div class="read" id="read">
-      <p class="intro">Почти девять лет назад, в&nbsp;феврале, Аня поцеловала Максима на&nbsp;эскалаторе станции «Чистые пруды». До&nbsp;этого они четыре часа просидели в&nbsp;кофейне на&nbsp;Чистопрудном бульваре, в&nbsp;двух шагах от&nbsp;метро, чтобы обсудить офис, который ее&nbsp;бюро проектировало для&nbsp;его банка, и&nbsp;не&nbsp;обсудили ни&nbsp;одной стены. На&nbsp;эскалаторе она встала на&nbsp;ступеньку выше, их&nbsp;глаза оказались на&nbsp;одной высоте, и&nbsp;лестница медленно везла их&nbsp;вниз, в&nbsp;теплый гул метро, а&nbsp;они смотрели друг на&nbsp;друга так, будто внизу ничего не&nbsp;было. Потом была однушка на&nbsp;Бауманской, где по&nbsp;выходным они не&nbsp;одевались до&nbsp;вечера и&nbsp;засыпали, переплетя ноги. Потом свадьба, ипотека, квартира у&nbsp;станции в&nbsp;получасе от&nbsp;Москвы и&nbsp;две полоски, которых оба ждали. В&nbsp;ноябре родился сын. Через одиннадцать месяцев они лежали в&nbsp;одной кровати спиной друг к&nbsp;другу, и&nbsp;каждый был уверен, что другой его разлюбил.</p>
-      <h3>11&nbsp;ноября, 3:40. Тиме без&nbsp;трех дней год</h3>
-      <p class="big chrome">В&nbsp;ночь, когда Аня Соколова впервые всерьез подумала о&nbsp;разводе, до&nbsp;первого дня рождения ее&nbsp;сына оставалось три дня.</p>
-      <figure class="still before"><img src="img/n-13.jpg" width="380" height="674" loading="lazy" alt="Аня кормит Тиму в темноте"></figure>
-      <p>Тима проснулся в&nbsp;3:10, в&nbsp;третий раз за&nbsp;ночь, и&nbsp;теперь сосал левую грудь с&nbsp;упорством человека, который отстаивает свое право: задремывал, вздрагивал и&nbsp;начинал снова. Аня сидела, подложив под&nbsp;спину две подушки, и&nbsp;не&nbsp;включала ночник. От&nbsp;света сын просыпался окончательно, и&nbsp;за&nbsp;одиннадцать месяцев она научилась жить в&nbsp;темноте, как живут в&nbsp;квартире, где давно знают каждый угол: менять подгузник, нащупывать соску, пить воду из&nbsp;бутылки на&nbsp;полу, плакать без&nbsp;звука.</p>
-      <p>Максим спал на&nbsp;своей половине лицом к&nbsp;стене. Одеяло он, как всегда, утянул к&nbsp;себе, и&nbsp;над&nbsp;краем торчало его плечо, широкое и&nbsp;чужое, как спинка кресла в&nbsp;зале ожидания.</p>
-      <figure class="still after"><img src="img/n-17.jpg" width="380" height="674" loading="lazy" alt="Плечо Максима над краем одеяла"></figure>
-      <p>Аня смотрела на&nbsp;это плечо и&nbsp;думала, что может жить без&nbsp;него.</p>
-      <p>Мысль приходила и&nbsp;раньше, после ссор, и&nbsp;к&nbsp;утру уходила, как уходит температура. Но&nbsp;в&nbsp;ту&nbsp;ночь они не&nbsp;ссорились. Вечером Максим спросил, купить&nbsp;ли&nbsp;завтра творог, она ответила «купи», и&nbsp;это был весь их&nbsp;разговор за&nbsp;день. Аня не&nbsp;злилась и&nbsp;не&nbsp;плакала. Она раскладывала будущее так&nbsp;же, как раскладывала смету для&nbsp;заказчика, по&nbsp;строчкам. Однушка в&nbsp;Ярославле, в&nbsp;соседнем доме с&nbsp;родителями. Мама по&nbsp;вечерам забирает Тиму на&nbsp;час. Никто не&nbsp;вздыхает, когда она в&nbsp;девять вечера говорит «я&nbsp;спать». Никто не&nbsp;ищет по&nbsp;всей квартире свои черные носки и&nbsp;не&nbsp;спрашивает про&nbsp;них таким голосом, будто у&nbsp;него украли паспорт.</p>
-      <figure class="still after"><img src="img/n-22.jpg" width="380" height="674" loading="lazy" alt="Черные носки у комода"></figure>
-      <p>Смета сошлась, и&nbsp;от&nbsp;этого Ане стало страшно. Тогда, на&nbsp;эскалаторе, она не&nbsp;поверила&nbsp;бы, что такая смета вообще может сойтись.</p>
-      <figure class="still before"><img src="img/n-24.jpg" width="380" height="674" loading="lazy" alt="Аня спит, уткнувшись Максиму в спину"></figure>
-      <p>В&nbsp;тот февральский вечер от&nbsp;его пальто пахло морозом. Потом, на&nbsp;Бауманской, она засыпала, уткнувшись носом ему между лопаток, где кожа пахла сильнее всего&nbsp;— хлебом и&nbsp;<span class="nowrap">чем-то</span> его собственным, и&nbsp;говорила, что по&nbsp;этому запаху найдет его в&nbsp;любой толпе. Теперь его спина была на&nbsp;расстоянии вытянутой руки, и&nbsp;так Аня не&nbsp;засыпала уже очень давно.</p>
-      <p>Было 3:40. Она запомнила время, как запоминают время аварии.</p>
-      <p>В&nbsp;3:52&nbsp;мигнул телефон на&nbsp;тумбочке Максима.</p>
-      <figure class="still after"><img src="img/n-26.jpg" width="380" height="674" loading="lazy" alt="Телефон светится на тумбочке Максима"></figure>
-      <p>Аня не&nbsp;собиралась смотреть. Она посмотрела, потому что это был единственный свет в&nbsp;комнате, а&nbsp;на&nbsp;свет в&nbsp;темноте смотрят все, даже мотыльки и&nbsp;жены. На&nbsp;экране стояло имя, «Вика», и&nbsp;начало сообщения: «Ты&nbsp;еще не&nbsp;спишь? Я&nbsp;опять…» Остальное не&nbsp;поместилось.</p>
-      <p>Экран погорел полминуты и&nbsp;погас. Тима отпустил грудь и&nbsp;уснул, раскинув руки, как человек, который сделал за&nbsp;ночь все, что мог. Аня не&nbsp;шевелилась.</p>
-      <p>Она знала, кто такая Вика. Коллега из&nbsp;соседнего отдела, двадцать девять лет. Максим упоминал ее&nbsp;раза три, всегда между делом, и&nbsp;поэтому Аня запомнила имя.</p>
-      <figure class="still before"><img src="img/n-30.jpg" width="380" height="674" loading="lazy" alt="Ящик тумбочки: крем и блистер таблеток"></figure>
-      <p>У&nbsp;Ани тоже была тайна. Она лежала в&nbsp;ящике тумбочки, под&nbsp;тюбиком крема для&nbsp;сосков: блистер таблеток, которые выписал психиатр. Максим про&nbsp;них не&nbsp;знал. Он&nbsp;не&nbsp;знал, что в&nbsp;первую зиму она месяц плакала каждый день и&nbsp;однажды ночью, на&nbsp;кормлении, поймала себя на&nbsp;мысли, что всем было&nbsp;бы&nbsp;лучше без&nbsp;нее. Он&nbsp;не&nbsp;знал, что от&nbsp;таблеток слезы ушли, а&nbsp;вместе с&nbsp;ними ушло и&nbsp;желание, тихо, как уходят гости, которых никто не&nbsp;провожает. Рассказать о&nbsp;первом было стыдно, о&nbsp;втором еще стыднее. Тело исправно делало свою работу: кормило, носило, не&nbsp;спало. В&nbsp;душе Аня теперь мылась быстро, как моют посуду, и&nbsp;в&nbsp;зеркало не&nbsp;смотрела.</p>
-      <figure class="still after"><img src="img/n-34.jpg" width="380" height="674" loading="lazy" alt="Аня после душа"></figure>
-      <p>Максим не&nbsp;спал.</p>
-      <figure class="still before"><img src="img/n-36.jpg" width="380" height="674" loading="lazy" alt="Максим притворяется спящим"></figure>
-      <p>Он&nbsp;проснулся вместе с&nbsp;сыном в&nbsp;3:10&nbsp;и&nbsp;лежал, отвернувшись, и&nbsp;старался дышать медленно и&nbsp;глубоко, как во&nbsp;сне. За&nbsp;этот год он&nbsp;снова научился притворяться спящим, хотя думал, что разучился еще в&nbsp;школе. Если повернуться, Аня скажет «спи, тебе на&nbsp;работу». Скажет устало и&nbsp;вежливо, и&nbsp;эта вежливость будет хуже крика.</p>
-      <p>По&nbsp;ее&nbsp;дыханию он&nbsp;знал, что она тоже не&nbsp;спит. Раньше зимой она совала ему под&nbsp;одеяло ледяные ступни, прямо на&nbsp;икры, и&nbsp;он&nbsp;ругался, но&nbsp;не&nbsp;отодвигался, пока они не&nbsp;отогреются. Весь этот год ее&nbsp;ноги оставались на&nbsp;ее&nbsp;половине.</p>
-      <p>Он&nbsp;слышал, как зажужжал телефон, и&nbsp;знал, кто пишет. Вика третью неделю писала ему по&nbsp;ночам: у&nbsp;нее была бессонница, у&nbsp;него сын. Они переписывались о&nbsp;сериалах, о&nbsp;начальнике и&nbsp;о&nbsp;гречке в&nbsp;столовой. И&nbsp;еще о&nbsp;том, о&nbsp;чем Максим не&nbsp;говорил никому.</p>
-      <figure class="still before"><img src="img/n-41.jpg" width="380" height="674" loading="lazy" alt="Максим в машине на подземной парковке"></figure>
-      <p>Вике он&nbsp;написал, что каждый вечер, вернувшись с&nbsp;работы, двадцать минут сидит в&nbsp;машине на&nbsp;подземной парковке, на&nbsp;месте 214, и&nbsp;не&nbsp;может заставить себя подняться домой. Не&nbsp;включает музыку, не&nbsp;открывает телефон. Сидит и&nbsp;смотрит на&nbsp;бетонную стену с&nbsp;номером, будто там написано <span class="nowrap">что-то</span> еще. Он&nbsp;написал, что дома все делает не&nbsp;так: не&nbsp;так держит сына, не&nbsp;так одевает, не&nbsp;так укачивает. Что на&nbsp;прошлой неделе наорал на&nbsp;стиральную машину, а&nbsp;потом сидел на&nbsp;полу в&nbsp;ванной и&nbsp;не&nbsp;понимал, кто этот человек.</p>
-      <figure class="still after"><img src="img/n-44.jpg" width="380" height="674" loading="lazy" alt="Максим на полу в ванной"></figure>
-      <figure class="still before"><img src="img/n-45.jpg" width="380" height="674" loading="lazy" alt="Максим читает ответ"></figure>
-      <p>Вика ответила: «Ты&nbsp;просто очень устал». Максим перечитал эти четыре слова раз десять. Никто не&nbsp;говорил ему этого целый год.</p>
-      <p>Жене он&nbsp;ничего такого не&nbsp;говорил. Мужчины не&nbsp;жалуются, мужчины решают. Только решать было нечего: то, что с&nbsp;ним происходило, не&nbsp;помещалось ни&nbsp;в&nbsp;одну таблицу, и&nbsp;от&nbsp;этого он&nbsp;злился еще сильнее.</p>
-      <p>Он&nbsp;лежал и&nbsp;думал, что жена его разлюбила. Когда он&nbsp;входил в&nbsp;комнату, она переставала улыбаться, как при&nbsp;начальнике. Он&nbsp;не&nbsp;помнил, когда она в&nbsp;последний раз обнимала его первой.</p>
-      <p>Хуже всего было то, что он&nbsp;ее&nbsp;хотел. Даже сейчас, в&nbsp;четвертом часу, после трех побудок, он&nbsp;помнил родинку у&nbsp;нее под&nbsp;левой лопаткой, которую она сама никогда не&nbsp;видела, и&nbsp;ему было стыдно, будто он&nbsp;хочет чужую жену. Он&nbsp;вытянул руку поверх одеяла, ладонью вниз, у&nbsp;самого края своей половины.</p>
-      <figure class="still after"><img src="img/n-47.jpg" width="380" height="674" loading="lazy" alt="Ладонь Максима на краю его половины"></figure>
-      <p>Между ними на&nbsp;кровати было сантиметров сорок. До&nbsp;утра ни&nbsp;один из&nbsp;них эти сорок сантиметров не&nbsp;пересек.</p>
-      <p>В&nbsp;6:15&nbsp;зазвонил будильник. Максим выключил его с&nbsp;первой ноты, оделся в&nbsp;темноте и&nbsp;наклонился над&nbsp;сыном. Тима спал на&nbsp;спине, закинув руки за&nbsp;голову, <span class="nowrap">точь-в-точь</span> как спал сам Максим. Максим поцеловал его в&nbsp;макушку, теплую и&nbsp;пахнущую молоком. Жену он&nbsp;целовать не&nbsp;стал, чтобы не&nbsp;разбудить.</p>
-      <figure class="still after"><img src="img/n-49.jpg" width="380" height="674" loading="lazy" alt="Максим целует спящего Тиму"></figure>
-      <p>Аня слышала, как хлопнула дверь и&nbsp;загудел лифт. Она дождалась, пока гул стихнет, взяла телефон и&nbsp;набрала в&nbsp;поиске: «как понять, что муж изменяет».</p>
-      <figure class="still after"><img src="img/n-52.jpg" width="380" height="674" loading="lazy" alt="Аня набирает поисковый запрос"></figure>
-      <p>Через три дня Тиме исполнялся год. Торт с&nbsp;большой голубой единицей свекровь заказала еще в&nbsp;октябре.</p>
-      <figure class="still after"><img src="img/n-53.jpg" width="380" height="674" loading="lazy" alt="Торт с голубой единицей"></figure>
-    </div>
-  </div>
-
-  <div class="view" id="v-listen" role="tabpanel" aria-labelledby="t-listen">
-    <p class="note">Аудиоверсия пролога, 7:52.</p>
-    <audio controls preload="none" src="media/prolog.mp3"></audio>
-  </div>
-
-  <div class="view" id="v-watch" role="tabpanel" aria-labelledby="t-watch">
-    <p class="note">Видеоверсия пролога, 7:52.</p>
-    <video controls playsinline preload="none" poster="img/prolog-poster.jpg" data-src="media/prolog-video.mp4" width="540" height="960"></video>
-  </div>
-</section>
-
 <section class="sec" aria-labelledby="h-inside">
   <h2 class="h2" id="h-inside"><span class="mask"><span class="chrome">Что внутри</span></span></h2>
   <p class="hook" data-reveal>Как Аня и&nbsp;Максим дошли до&nbsp;этой ночи и&nbsp;что было после нее, рассказывает роман.</p>
+  <ul class="offer">
+    <li data-reveal><b>Роман «Мы&nbsp;стали соседями?» целиком:</b><span>текстом, в&nbsp;картинках и&nbsp;в&nbsp;аудио.</span></li>
+    <li data-reveal><b>Разбор врачей и&nbsp;психологов после каждой главы,</b><span>его тоже можно слушать.</span></li>
+    <li data-reveal><b>Бонус: бесплатная первая консультация психолога Балансити стоимостью 5&nbsp;000&nbsp;₽, прийти можно вдвоем.</b><span>Балансити&nbsp;— онлайн-сервис детских, подростковых и&nbsp;семейных психологов, туда попадает один кандидат из&nbsp;пятидесяти.</span></li>
+    <li data-reveal><b>Доступ бессрочный, подписки нет.</b></li>
+  </ul>
   <div class="ribbon">
     <div class="track">
       <img src="img/n-12.jpg" width="380" height="674" loading="lazy" alt="Дом ночью">
@@ -441,13 +381,75 @@ footer p { max-width: 30rem; margin-inline: auto; }
       <img src="img/n-48.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
     </div>
   </div>
-  <ul class="offer">
-    <li data-reveal><b>Роман «Мы&nbsp;стали соседями?» целиком:</b><span>текстом, в&nbsp;картинках и&nbsp;в&nbsp;аудио.</span></li>
-    <li data-reveal><b>Разбор врачей и&nbsp;психологов после каждой главы,</b><span>его тоже можно слушать.</span></li>
-    <li data-reveal><b>Бонус: бесплатная первая консультация психолога Балансити стоимостью 5&nbsp;000&nbsp;₽, прийти можно вдвоем.</b><span>Балансити&nbsp;— онлайн-сервис детских, подростковых и&nbsp;семейных психологов, туда попадает один кандидат из&nbsp;пятидесяти.</span></li>
-    <li data-reveal><b>Доступ бессрочный, подписки нет.</b></li>
-  </ul>
-  <a class="give" href="#gift">Подарить курс</a>
+</section>
+
+
+<section class="sec" aria-labelledby="h-prolog" id="prolog">
+  <h2 class="h2" id="h-prolog"><span class="mask"><span class="chrome">Пролог романа</span></span></h2>
+  <p class="intro">Почти девять лет назад, в&nbsp;феврале, Аня поцеловала Максима на&nbsp;эскалаторе станции «Чистые пруды». До&nbsp;этого они четыре часа просидели в&nbsp;кофейне на&nbsp;Чистопрудном бульваре, в&nbsp;двух шагах от&nbsp;метро, чтобы обсудить офис, который ее&nbsp;бюро проектировало для&nbsp;его банка, и&nbsp;не&nbsp;обсудили ни&nbsp;одной стены. На&nbsp;эскалаторе она встала на&nbsp;ступеньку выше, их&nbsp;глаза оказались на&nbsp;одной высоте, и&nbsp;лестница медленно везла их&nbsp;вниз, в&nbsp;теплый гул метро, а&nbsp;они смотрели друг на&nbsp;друга так, будто внизу ничего не&nbsp;было. Потом была однушка на&nbsp;Бауманской, где по&nbsp;выходным они не&nbsp;одевались до&nbsp;вечера и&nbsp;засыпали, переплетя ноги. Потом свадьба, ипотека, квартира у&nbsp;станции в&nbsp;получасе от&nbsp;Москвы и&nbsp;две полоски, которых оба ждали. В&nbsp;ноябре родился сын. Через одиннадцать месяцев они лежали в&nbsp;одной кровати спиной друг к&nbsp;другу, и&nbsp;каждый был уверен, что другой его разлюбил.</p>
+  <div class="modes" role="tablist" aria-label="Пролог романа" hidden>
+    <button class="mode" type="button" role="tab" id="t-read" aria-controls="v-read" aria-selected="true">Читать</button>
+    <button class="mode" type="button" role="tab" id="t-listen" aria-controls="v-listen" aria-selected="false" tabindex="-1">Слушать</button>
+    <button class="mode" type="button" role="tab" id="t-watch" aria-controls="v-watch" aria-selected="false" tabindex="-1">Смотреть</button>
+    <button class="fold" type="button" aria-controls="read" aria-expanded="true">Свернуть</button>
+  </div>
+
+  <div class="view" id="v-read" role="tabpanel" aria-labelledby="t-read">
+    <div class="read" id="read">
+      <h3>11&nbsp;ноября, 3:40. Тиме без&nbsp;трех дней год</h3>
+      <p class="big chrome">В&nbsp;ночь, когда Аня Соколова впервые всерьез подумала о&nbsp;разводе, до&nbsp;первого дня рождения ее&nbsp;сына оставалось три дня.</p>
+      <figure class="still before" style="--pos: 50% 30%"><img src="img/n-13.jpg" width="380" height="674" loading="lazy" alt="Аня кормит Тиму в темноте"></figure>
+      <p>Тима проснулся в&nbsp;3:10, в&nbsp;третий раз за&nbsp;ночь, и&nbsp;теперь сосал левую грудь с&nbsp;упорством человека, который отстаивает свое право: задремывал, вздрагивал и&nbsp;начинал снова. Аня сидела, подложив под&nbsp;спину две подушки, и&nbsp;не&nbsp;включала ночник. От&nbsp;света сын просыпался окончательно, и&nbsp;за&nbsp;одиннадцать месяцев она научилась жить в&nbsp;темноте, как живут в&nbsp;квартире, где давно знают каждый угол: менять подгузник, нащупывать соску, пить воду из&nbsp;бутылки на&nbsp;полу, плакать без&nbsp;звука.</p>
+      <p>Максим спал на&nbsp;своей половине лицом к&nbsp;стене. Одеяло он, как всегда, утянул к&nbsp;себе, и&nbsp;над&nbsp;краем торчало его плечо, широкое и&nbsp;чужое, как спинка кресла в&nbsp;зале ожидания.</p>
+      <figure class="still after m-hide"><img src="img/n-17.jpg" width="380" height="674" loading="lazy" alt="Плечо Максима над краем одеяла"></figure>
+      <p>Аня смотрела на&nbsp;это плечо и&nbsp;думала, что может жить без&nbsp;него.</p>
+      <p>Мысль приходила и&nbsp;раньше, после ссор, и&nbsp;к&nbsp;утру уходила, как уходит температура. Но&nbsp;в&nbsp;ту&nbsp;ночь они не&nbsp;ссорились. Вечером Максим спросил, купить&nbsp;ли&nbsp;завтра творог, она ответила «купи», и&nbsp;это был весь их&nbsp;разговор за&nbsp;день. Аня не&nbsp;злилась и&nbsp;не&nbsp;плакала. Она раскладывала будущее так&nbsp;же, как раскладывала смету для&nbsp;заказчика, по&nbsp;строчкам. Однушка в&nbsp;Ярославле, в&nbsp;соседнем доме с&nbsp;родителями. Мама по&nbsp;вечерам забирает Тиму на&nbsp;час. Никто не&nbsp;вздыхает, когда она в&nbsp;девять вечера говорит «я&nbsp;спать». Никто не&nbsp;ищет по&nbsp;всей квартире свои черные носки и&nbsp;не&nbsp;спрашивает про&nbsp;них таким голосом, будто у&nbsp;него украли паспорт.</p>
+      <figure class="still after" style="--pos: 50% 78%"><img src="img/n-22.jpg" width="380" height="674" loading="lazy" alt="Черные носки у комода"></figure>
+      <p>Смета сошлась, и&nbsp;от&nbsp;этого Ане стало страшно. Тогда, на&nbsp;эскалаторе, она не&nbsp;поверила&nbsp;бы, что такая смета вообще может сойтись.</p>
+      <figure class="still before m-hide"><img src="img/n-24.jpg" width="380" height="674" loading="lazy" alt="Аня спит, уткнувшись Максиму в спину"></figure>
+      <p>В&nbsp;тот февральский вечер от&nbsp;его пальто пахло морозом. Потом, на&nbsp;Бауманской, она засыпала, уткнувшись носом ему между лопаток, где кожа пахла сильнее всего&nbsp;— хлебом и&nbsp;<span class="nowrap">чем-то</span> его собственным, и&nbsp;говорила, что по&nbsp;этому запаху найдет его в&nbsp;любой толпе. Теперь его спина была на&nbsp;расстоянии вытянутой руки, и&nbsp;так Аня не&nbsp;засыпала уже очень давно.</p>
+      <p>Было 3:40. Она запомнила время, как запоминают время аварии.</p>
+      <p>В&nbsp;3:52&nbsp;мигнул телефон на&nbsp;тумбочке Максима.</p>
+      <figure class="still after" style="--pos: 50% 82%"><img src="img/n-26.jpg" width="380" height="674" loading="lazy" alt="Телефон светится на тумбочке Максима"></figure>
+      <p>Аня не&nbsp;собиралась смотреть. Она посмотрела, потому что это был единственный свет в&nbsp;комнате, а&nbsp;на&nbsp;свет в&nbsp;темноте смотрят все, даже мотыльки и&nbsp;жены. На&nbsp;экране стояло имя, «Вика», и&nbsp;начало сообщения: «Ты&nbsp;еще не&nbsp;спишь? Я&nbsp;опять…» Остальное не&nbsp;поместилось.</p>
+      <p>Экран погорел полминуты и&nbsp;погас. Тима отпустил грудь и&nbsp;уснул, раскинув руки, как человек, который сделал за&nbsp;ночь все, что мог. Аня не&nbsp;шевелилась.</p>
+      <p>Она знала, кто такая Вика. Коллега из&nbsp;соседнего отдела, двадцать девять лет. Максим упоминал ее&nbsp;раза три, всегда между делом, и&nbsp;поэтому Аня запомнила имя.</p>
+      <figure class="still before m-hide"><img src="img/n-30.jpg" width="380" height="674" loading="lazy" alt="Ящик тумбочки: крем и блистер таблеток"></figure>
+      <p>У&nbsp;Ани тоже была тайна. Она лежала в&nbsp;ящике тумбочки, под&nbsp;тюбиком крема для&nbsp;сосков: блистер таблеток, которые выписал психиатр. Максим про&nbsp;них не&nbsp;знал. Он&nbsp;не&nbsp;знал, что в&nbsp;первую зиму она месяц плакала каждый день и&nbsp;однажды ночью, на&nbsp;кормлении, поймала себя на&nbsp;мысли, что всем было&nbsp;бы&nbsp;лучше без&nbsp;нее. Он&nbsp;не&nbsp;знал, что от&nbsp;таблеток слезы ушли, а&nbsp;вместе с&nbsp;ними ушло и&nbsp;желание, тихо, как уходят гости, которых никто не&nbsp;провожает. Рассказать о&nbsp;первом было стыдно, о&nbsp;втором еще стыднее. Тело исправно делало свою работу: кормило, носило, не&nbsp;спало. В&nbsp;душе Аня теперь мылась быстро, как моют посуду, и&nbsp;в&nbsp;зеркало не&nbsp;смотрела.</p>
+      <figure class="still after" style="--pos: 50% 28%"><img src="img/n-34.jpg" width="380" height="674" loading="lazy" alt="Аня после душа"></figure>
+      <p>Максим не&nbsp;спал.</p>
+      <figure class="still before m-hide"><img src="img/n-36.jpg" width="380" height="674" loading="lazy" alt="Максим притворяется спящим"></figure>
+      <p>Он&nbsp;проснулся вместе с&nbsp;сыном в&nbsp;3:10&nbsp;и&nbsp;лежал, отвернувшись, и&nbsp;старался дышать медленно и&nbsp;глубоко, как во&nbsp;сне. За&nbsp;этот год он&nbsp;снова научился притворяться спящим, хотя думал, что разучился еще в&nbsp;школе. Если повернуться, Аня скажет «спи, тебе на&nbsp;работу». Скажет устало и&nbsp;вежливо, и&nbsp;эта вежливость будет хуже крика.</p>
+      <p>По&nbsp;ее&nbsp;дыханию он&nbsp;знал, что она тоже не&nbsp;спит. Раньше зимой она совала ему под&nbsp;одеяло ледяные ступни, прямо на&nbsp;икры, и&nbsp;он&nbsp;ругался, но&nbsp;не&nbsp;отодвигался, пока они не&nbsp;отогреются. Весь этот год ее&nbsp;ноги оставались на&nbsp;ее&nbsp;половине.</p>
+      <p>Он&nbsp;слышал, как зажужжал телефон, и&nbsp;знал, кто пишет. Вика третью неделю писала ему по&nbsp;ночам: у&nbsp;нее была бессонница, у&nbsp;него сын. Они переписывались о&nbsp;сериалах, о&nbsp;начальнике и&nbsp;о&nbsp;гречке в&nbsp;столовой. И&nbsp;еще о&nbsp;том, о&nbsp;чем Максим не&nbsp;говорил никому.</p>
+      <figure class="still before" style="--pos: 50% 52%"><img src="img/n-41.jpg" width="380" height="674" loading="lazy" alt="Максим в машине на подземной парковке"></figure>
+      <p>Вике он&nbsp;написал, что каждый вечер, вернувшись с&nbsp;работы, двадцать минут сидит в&nbsp;машине на&nbsp;подземной парковке, на&nbsp;месте 214, и&nbsp;не&nbsp;может заставить себя подняться домой. Не&nbsp;включает музыку, не&nbsp;открывает телефон. Сидит и&nbsp;смотрит на&nbsp;бетонную стену с&nbsp;номером, будто там написано <span class="nowrap">что-то</span> еще. Он&nbsp;написал, что дома все делает не&nbsp;так: не&nbsp;так держит сына, не&nbsp;так одевает, не&nbsp;так укачивает. Что на&nbsp;прошлой неделе наорал на&nbsp;стиральную машину, а&nbsp;потом сидел на&nbsp;полу в&nbsp;ванной и&nbsp;не&nbsp;понимал, кто этот человек.</p>
+      <figure class="still after m-hide"><img src="img/n-44.jpg" width="380" height="674" loading="lazy" alt="Максим на полу в ванной"></figure>
+      <figure class="still before m-hide"><img src="img/n-45.jpg" width="380" height="674" loading="lazy" alt="Максим читает ответ"></figure>
+      <p>Вика ответила: «Ты&nbsp;просто очень устал». Максим перечитал эти четыре слова раз десять. Никто не&nbsp;говорил ему этого целый год.</p>
+      <p>Жене он&nbsp;ничего такого не&nbsp;говорил. Мужчины не&nbsp;жалуются, мужчины решают. Только решать было нечего: то, что с&nbsp;ним происходило, не&nbsp;помещалось ни&nbsp;в&nbsp;одну таблицу, и&nbsp;от&nbsp;этого он&nbsp;злился еще сильнее.</p>
+      <p>Он&nbsp;лежал и&nbsp;думал, что жена его разлюбила. Когда он&nbsp;входил в&nbsp;комнату, она переставала улыбаться, как при&nbsp;начальнике. Он&nbsp;не&nbsp;помнил, когда она в&nbsp;последний раз обнимала его первой.</p>
+      <p>Хуже всего было то, что он&nbsp;ее&nbsp;хотел. Даже сейчас, в&nbsp;четвертом часу, после трех побудок, он&nbsp;помнил родинку у&nbsp;нее под&nbsp;левой лопаткой, которую она сама никогда не&nbsp;видела, и&nbsp;ему было стыдно, будто он&nbsp;хочет чужую жену. Он&nbsp;вытянул руку поверх одеяла, ладонью вниз, у&nbsp;самого края своей половины.</p>
+      <figure class="still after" style="--pos: 50% 55%"><img src="img/n-47.jpg" width="380" height="674" loading="lazy" alt="Ладонь Максима на краю его половины"></figure>
+      <p>Между ними на&nbsp;кровати было сантиметров сорок. До&nbsp;утра ни&nbsp;один из&nbsp;них эти сорок сантиметров не&nbsp;пересек.</p>
+      <p>В&nbsp;6:15&nbsp;зазвонил будильник. Максим выключил его с&nbsp;первой ноты, оделся в&nbsp;темноте и&nbsp;наклонился над&nbsp;сыном. Тима спал на&nbsp;спине, закинув руки за&nbsp;голову, <span class="nowrap">точь-в-точь</span> как спал сам Максим. Максим поцеловал его в&nbsp;макушку, теплую и&nbsp;пахнущую молоком. Жену он&nbsp;целовать не&nbsp;стал, чтобы не&nbsp;разбудить.</p>
+      <figure class="still after m-hide"><img src="img/n-49.jpg" width="380" height="674" loading="lazy" alt="Максим целует спящего Тиму"></figure>
+      <p>Аня слышала, как хлопнула дверь и&nbsp;загудел лифт. Она дождалась, пока гул стихнет, взяла телефон и&nbsp;набрала в&nbsp;поиске: «как понять, что муж изменяет».</p>
+      <figure class="still after m-hide"><img src="img/n-52.jpg" width="380" height="674" loading="lazy" alt="Аня набирает поисковый запрос"></figure>
+      <p>Через три дня Тиме исполнялся год. Торт с&nbsp;большой голубой единицей свекровь заказала еще в&nbsp;октябре.</p>
+      <figure class="still after" style="--pos: 50% 62%"><img src="img/n-53.jpg" width="380" height="674" loading="lazy" alt="Торт с голубой единицей"></figure>
+    </div>
+  </div>
+
+  <div class="view" id="v-listen" role="tabpanel" aria-labelledby="t-listen">
+    <p class="note">Аудиоверсия пролога, 7:52.</p>
+    <audio controls preload="none" src="media/prolog.mp3"></audio>
+  </div>
+
+  <div class="view" id="v-watch" role="tabpanel" aria-labelledby="t-watch">
+    <p class="note">Видеоверсия пролога, 7:52.</p>
+    <video controls playsinline preload="none" poster="img/prolog-poster.jpg" data-src="media/prolog-video.mp4" width="540" height="960"></video>
+  </div>
 </section>
 
 <section class="sec" aria-labelledby="h-faq">
@@ -580,10 +582,6 @@ footer p { max-width: 30rem; margin-inline: auto; }
     nums.forEach(function (n) { no.observe(n); });
   }
 
-  /* одна кнопка «Подарить курс» на экране */
-  var give = document.querySelector('.give'), bar = document.querySelector('.buy');
-  if (io && give) new IntersectionObserver(function (es) { bar.classList.toggle('quiet', es[0].isIntersecting); }).observe(give);
-
   /* пролог: читать, слушать, смотреть */
   var fold = document.querySelector('.fold');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.mode'));
@@ -614,10 +612,13 @@ footer p { max-width: 30rem; margin-inline: auto; }
   var stills = Array.prototype.slice.call(document.querySelectorAll('.still'));
   var wide = matchMedia('(min-width: 900px)');
   function place() {
-    stills.forEach(function (f) { f.classList.remove('skip'); });
+    stills.forEach(function (f) { f.classList.remove('skip'); f.style.top = ''; });
     if (!wide.matches) return;
     var last = -Infinity;
     stills.forEach(function (f) {
+      /* кадр встает вровень со своим абзацем */
+      var para = f.classList.contains('after') ? f.previousElementSibling : f.nextElementSibling;
+      if (para) f.style.top = (para.offsetTop + 4) + 'px';
       var r = f.getBoundingClientRect();
       if (!r.height) return;
       if (r.top < last + 32) f.classList.add('skip');
