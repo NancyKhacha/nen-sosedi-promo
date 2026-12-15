@@ -12,20 +12,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/c-18.jpg">
+<link rel="preload" as="image" href="img/c-11.jpg">
 <style>
-/* Hallmark · shape: one story read by scroll (after the Santioni Notturno promo): the cover where three night frames take turns, the real couple, the night thoughts lighting up like a phone, the figures, the whole prologue, what is inside with a drifting strip of frames, questions · genre: editorial · theme: custom (by request: chrome on black, after Warner's Memories of Midnight 1991 and Master of the Game 1983; from the NEN system only the logo and the fonts) · job: buy · idea: "a black Sidney Sheldon paperback that tells one night: she lies awake, he lies awake, forty centimetres between them" · vibe: "eighties bestseller, black gloss, chrome, one night"
- * paper: #0B0B0C (--bg) · accent: red, only the word «полезный» (--red) · display: Fira Sans · body: Onest · hero: three frames of the graphic novel cross-fading inside the cover with a subtitle, the claim in chrome capitals · nav: the NEN and Balansity logos centred at one height, as on the publisher's Nakazarium · footer: a colophon and two links · imagery: frames 18, 35, 11 and the night frames 12–53 of the graphic novel, one series · signature: the cover frame splits down the middle as you start to scroll, the forty centimetres opening between them
- * axes: dark/grotesk-sans/cool · posture: black gloss throughout, no cards, one floating buy button · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · waive 2b · chrome gradient text only on the headline and the section heads, on black · the owner chose the chrome capitals of the Warner Sheldon covers */
+/* Hallmark · shape: one story on one centred axis, like a Warner paperback: the cover where her and his doubts surface in turn over the couple, the real couple, the night thoughts in italic, the figures, the prologue of the novel, the offer, questions · genre: editorial · theme: custom (by request: chrome on black, after Warner's Memories of Midnight 1991 and Master of the Game 1983; from the NEN system only the logo and the fonts) · job: buy · idea: "a black Sidney Sheldon paperback: two people back to back, and the doubts each of them never says aloud" · vibe: "eighties bestseller, black gloss, chrome, one night"
+ * paper: #0B0B0C (--bg) · accent: red, only the word «полезный» (--red) · display: Fira Sans · body: Onest · hero: the couple back to back (phone) or three panels of the graphic novel (desktop), doubts in italic surfacing by each face in turn · nav: the NEN and Balansity logos centred at one height, as on the publisher's Nakazarium · footer: a colophon and two links · imagery: frames 18, 35, 11 and the night frames 12–53 of the graphic novel, one series · signature: her doubt, then his, on the picture itself, until the title answers for both
+ * axes: dark/grotesk-sans/cool · posture: one centred axis, no rules, no cards, no plaques, one floating buy button · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · waive 2b · chrome gradient text only on the headline and the section heads, on black · the owner chose the chrome lettering of the Warner Sheldon covers */
 /* Hallmark · waive 38iii · «полезный» is the only red on the page and appears once, in the hero · the owner's brief sets this word in colour inside the headline */
 /* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V1 · weakest: V, the night frames on Drive are 380 px wide and go soft on a retina phone */
 :root {
-  --bg: #0B0B0C; --deep: #050506; --plate: #141518;
-  --ink: #E6E8EB; --soft: #A3A8AF; --faint: #6E737A; --rule: #2C2F34;
+  --bg: #0B0B0C; --deep: #050506;
+  --ink: #E6E8EB; --soft: #A3A8AF; --faint: #6E737A;
   --chrome-hi: #FFFFFF; --hi-text: #F5F6F8; --chrome: #E3E6EA; --chrome-mid: #B0B6BD; --chrome-lo: #7C828A;
   --red: #E5383B; --btn-ink: #0B0B0C; --focus: #FFFFFF;
-  --glass: #FFFFFF14; --glass-line: #FFFFFF26; --glow: #9DB4FF33; --shade: #0B0B0CEB; --shade-0: #0B0B0C00;
+  --glass: #FFFFFF14; --shade: #0B0B0CEB; --shade-0: #0B0B0C00;
   --head: "Fira Sans", system-ui, sans-serif; --text: "Onest", system-ui, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: 20px; --bar: 76px;
@@ -39,17 +39,13 @@ p { margin: 0; text-wrap: pretty; }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-.nowrap { white-space: nowrap; }
-.wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); }
 
-/* хром: вертикальный градиент с линией горизонта, как на обложках Warner */
+/* серебряный перелив: блик едет по буквам */
 .chrome { background: linear-gradient(100deg, var(--chrome-lo) 0%, var(--chrome) 18%, var(--chrome-hi) 28%, var(--chrome-mid) 40%, var(--chrome-lo) 55%, var(--chrome) 72%, var(--chrome-hi) 80%, var(--chrome-mid) 90%, var(--chrome-lo) 100%); background-size: 260% 100%; background-position: calc(var(--shine, 0.2) * 100%) 50%; -webkit-background-clip: text; background-clip: text; color: transparent; }
-/* серебряный перелив: блик едет по буквам вместе с прокруткой, на обложке медленно проходит сам */
 @media (prefers-reduced-motion: no-preference) {
   .cover h1.chrome { animation: shine 9s ease-in-out infinite alternate; }
 }
 @keyframes shine { from { background-position: 8% 50%; } to { background-position: 92% 50%; } }
-.h2 { font: 700 34px/1.08 var(--head); text-transform: uppercase; letter-spacing: -0.005em; }
 
 /* ---------- Обложка ---------- */
 .cover { position: relative; min-height: max(620px, 100svh); display: grid; background: var(--deep); isolation: isolate; }
@@ -57,11 +53,15 @@ a { color: inherit; text-underline-offset: 0.16em; text-decoration-thickness: 1p
 .half { position: absolute; inset: 0; will-change: transform; }
 .half.l { clip-path: inset(0 50% 0 0); transform: translateX(calc(var(--split, 0) * -1px)); }
 .half.r { clip-path: inset(0 0 0 50%); transform: translateX(calc(var(--split, 0) * 1px)); }
-.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: opacity 900ms ease, transform 14s linear; }
-.js .shot { opacity: 0; transform: scale(1.07); }
-.js .shot.s1, .js .cover.run .shot.on { opacity: 1; transform: scale(1); }
-.js .cover.run .shot.s1:not(.on) { opacity: 0; transform: scale(1.07); }
-.frames::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--shade) 0%, var(--shade-0) 16%, var(--shade-0) 38%, var(--shade) 72%, var(--bg) 100%); }
+.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.frames::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--shade) 0%, var(--shade-0) 12%, var(--shade-0) 46%, var(--shade) 70%, var(--bg) 100%); }
+.thinks { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.think { position: absolute; top: var(--t); max-width: 9em; font: italic 500 18px/1.3 var(--head); color: var(--hi-text); text-shadow: 0 1px 2px var(--bg), 0 0 14px var(--bg), 0 0 28px var(--bg); transition: opacity 700ms ease, transform 700ms ease; }
+.think.her { right: var(--gutter); text-align: right; }
+.think.his { left: var(--gutter); }
+.js .think { opacity: 0; transform: translateY(6px); }
+.js .think.first, .js .cover.run .think.on { opacity: 1; transform: none; }
+.js .cover.run .think.first:not(.on) { opacity: 0; transform: translateY(6px); }
 .cover-in { position: relative; z-index: 2; display: flex; flex-direction: column; padding: 24px var(--gutter) calc(var(--bar) + 16px); }
 .logos { display: flex; justify-content: center; align-items: center; gap: 12px; color: var(--ink); }
 .logos svg { flex: none; height: 26px; }
@@ -69,16 +69,8 @@ a { color: inherit; text-underline-offset: 0.16em; text-decoration-thickness: 1p
 .logos .bal { width: 118px; }
 .logos .x { font: 400 22px/1 var(--head); }
 .age { position: absolute; top: 25px; right: var(--gutter); z-index: 3; font: 500 14px/20px var(--text); color: var(--soft); }
-.cover-text { margin-top: auto; text-align: center; }
-/* мысль героя на его кадре: мелко, рядом с лицом */
-.thinks { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 .strip { display: none; }
-.think { position: absolute; top: var(--t); max-width: 8.5em; font: italic 500 17px/1.3 var(--head); color: var(--ink); text-shadow: 0 1px 2px var(--bg), 0 0 14px var(--bg), 0 0 28px var(--bg); transition: opacity 700ms ease, transform 700ms ease; }
-.js .think { opacity: 0; transform: translateY(6px); }
-.think.l { left: var(--gutter); }
-.think.r { right: var(--gutter); text-align: right; }
-.js .think.first, .js .cover.run .think.on { opacity: 1; transform: none; }
-.js .cover.run .think.first:not(.on) { opacity: 0; transform: translateY(6px); }
+.cover-text { margin-top: auto; text-align: center; }
 .title { font: 600 18px/24px var(--head); color: var(--soft); transition: color 700ms ease; }
 .cover.lit .title { color: var(--hi-text); }
 .cover h1 { margin-top: 8px; font: 800 clamp(34px, 9.4vw, 46px)/0.98 var(--head); text-transform: uppercase; letter-spacing: -0.01em; }
@@ -86,9 +78,8 @@ a { color: inherit; text-underline-offset: 0.16em; text-decoration-thickness: 1p
 .cover h1 .red { color: var(--red); -webkit-text-fill-color: var(--red); }
 .lead { max-width: 22em; margin: 16px auto 0; font: 400 17px/24px var(--text); color: var(--soft); }
 
-
 /* ---------- Плавающая кнопка ---------- */
-.buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 16px; padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, var(--shade-0), var(--shade) 30%); }
+.buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, var(--shade-0), var(--shade) 30%); }
 .btn { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 24px; border-radius: 3px; background: linear-gradient(180deg, var(--chrome-hi) 0%, var(--chrome) 45%, var(--chrome-mid) 55%, var(--chrome) 100%); color: var(--btn-ink); font: 700 17px/22px var(--head); text-decoration: none; white-space: nowrap; transition: filter 150ms, transform 150ms; }
 .btn:hover { filter: brightness(1.08); }
 .btn:active { transform: translateY(1px); }
@@ -98,77 +89,69 @@ a { color: inherit; text-underline-offset: 0.16em; text-decoration-thickness: 1p
 .gift { flex: none; }
 .gift:hover, .give:hover { background: var(--glass); }
 .gift:active, .give:active { transform: translateY(1px); }
-/* когда на экране ссылка «Подарить курс» под составом, вторую в плавающей панели прячем */
+.gift:focus-visible, .give:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
+/* когда на экране кнопка «Подарить курс» под составом, вторую в плавающей панели прячем */
 .buy.quiet .gift { opacity: 0; pointer-events: none; }
-.gift:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
 
-/* ---------- Блоки ---------- */
-.block { padding-block: 72px; }
-main > .block:first-child { padding-top: 40px; }
-.block + .block { padding-top: 24px; }
-.text { max-width: 36rem; margin-top: 20px; color: var(--soft); }
-.text.ink { color: var(--ink); }
+/* ---------- Блоки: одна ось по центру, как на обложке ---------- */
+.sec { padding: 96px var(--gutter) 0; text-align: center; }
+main > .sec:first-child { padding-top: 56px; }
+.h2 { max-width: 13em; margin-inline: auto; font: 800 36px/1.04 var(--head); text-transform: uppercase; letter-spacing: -0.005em; }
+.copy { max-width: 32rem; margin: 28px auto 0; }
+.copy p { color: var(--soft); }
+.copy p:first-child { color: var(--ink); }
+.copy p + p { margin-top: 16px; }
 
 /* проявление: строка заголовка выезжает из-под маски, текст проступает */
 .mask { display: block; overflow: clip; padding-bottom: 0.06em; }
 .mask > span { display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .js .mask > span { transform: translateY(105%); transition: transform 900ms var(--ease); }
-  .js .in .mask > span, .js .mask.in > span { transform: none; }
+  .js .mask.in > span { transform: none; }
   .js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
   .js [data-reveal].in { opacity: 1; transform: none; }
 }
 
-/* ---------- Знакомые мысли: загораются по одной, как уведомление ночью ---------- */
-.thoughts { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
-.thoughts li { max-width: 26rem; font: 500 18px/1.4 var(--text); color: var(--ink); }
-.answer { margin-top: 28px; font: 700 24px/1.25 var(--head); color: var(--ink); }
+/* ---------- Знакомые мысли: крупный курсив, по одной ---------- */
+.thoughts { list-style: none; max-width: 22rem; margin: 32px auto 0; padding: 0; display: grid; gap: 16px; }
+.thoughts li { font: italic 500 22px/1.3 var(--head); color: var(--ink); }
+.answer { margin-top: 36px; font: 700 22px/1.3 var(--head); color: var(--hi-text); }
 @media (prefers-reduced-motion: no-preference) {
-  .js .thoughts { position: relative; display: block; height: 96px; }
-  .js .thoughts::before { content: ""; position: absolute; left: -10%; right: -10%; top: -30px; bottom: -30px; background: radial-gradient(closest-side, var(--glow), var(--shade-0)); opacity: 0; transition: opacity 600ms var(--ease); pointer-events: none; }
-  .js .thoughts.lit::before { opacity: 1; }
-  .js .thoughts li { position: absolute; top: 0; left: 0; right: 0; padding: 16px 20px; border-radius: 14px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line); opacity: 0; transform: translateY(-14px) scale(0.97); transition: opacity 500ms var(--ease) 350ms, transform 600ms var(--ease) 350ms; }
-  .js .thoughts li.on { opacity: 1; transform: none; }
-  .js .thoughts li.off { opacity: 0; transform: translateY(10px) scale(0.98); transition: opacity 250ms ease-out, transform 250ms ease-out; }
+  .js .thoughts { position: relative; display: block; height: 5.4em; max-width: 20rem; font-size: 26px; }
+  .js .thoughts li { position: absolute; left: 0; right: 0; top: 50%; font-size: 26px; opacity: 0; transform: translateY(-40%); transition: opacity 600ms ease 300ms, transform 800ms var(--ease) 300ms; }
+  .js .thoughts li.on { opacity: 1; transform: translateY(-50%); }
+  .js .thoughts li.off { opacity: 0; transform: translateY(-60%); transition: opacity 300ms ease-out, transform 300ms ease-out; }
 }
 
 /* ---------- Цифры ---------- */
-.facts { margin: 32px 0 0; display: grid; gap: 28px; }
-.facts div { display: grid; gap: 4px; }
-.facts dt { font: 800 76px/0.95 var(--head); font-variant-numeric: tabular-nums; }
-.facts dd { margin: 0; max-width: 22rem; color: var(--soft); }
+.facts { max-width: 60rem; margin: 44px auto 0; display: grid; gap: 40px; }
+.facts div { display: grid; gap: 8px; justify-items: center; }
+.facts dt { font: 800 84px/0.95 var(--head); font-variant-numeric: tabular-nums; }
+.facts dd { margin: 0; max-width: 17rem; color: var(--soft); }
 
-/* ---------- Пролог ---------- */
-.modes { display: flex; gap: 28px; margin-top: 24px; border-bottom: 1px solid var(--rule); }
-.mode { position: relative; min-height: 48px; padding: 0; border: 0; background: none; color: var(--faint); font: 600 18px/24px var(--head); cursor: pointer; transition: color 150ms; }
-.mode::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--chrome); transform: scaleX(0); transition: transform 300ms var(--ease); }
-.mode:hover { color: var(--ink); }
-.mode[aria-selected="true"] { color: var(--ink); }
-.mode[aria-selected="true"]::after { transform: scaleX(1); }
-.mode:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
-.view { margin-top: 24px; }
-.read { max-width: 40rem; }
-/* переключатель пролога прилипает к верху, пока читаешь: «Свернуть» всегда под рукой */
-.modes { position: sticky; top: 0; z-index: 5; background: var(--bg); }
-.fold { margin-left: auto; min-height: 48px; padding: 0; border: 0; background: none; color: var(--soft); font: 500 16px/24px var(--text); cursor: pointer; transition: color 150ms; }
-.fold:hover { color: var(--ink); }
-.fold:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
+/* ---------- Пролог романа ---------- */
+.modes { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 24px; padding-block: 8px; background: var(--bg); }
+.mode, .fold { min-height: 44px; padding: 0; border: 0; background: none; font: 600 17px/24px var(--head); color: var(--faint); cursor: pointer; transition: color 150ms; }
+.mode:hover, .fold:hover, .mode[aria-selected="true"] { color: var(--hi-text); }
+.fold { margin-left: 8px; font: italic 500 16px/24px var(--head); }
 .fold[hidden] { display: none; }
-/* кадры той же ночи между абзацами */
-.still { width: 62%; margin: 28px auto; }
-.still img { width: 100%; height: auto; border-radius: 2px; }
+.mode:focus-visible, .fold:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
+.view { max-width: 36rem; margin: 24px auto 0; }
+.read { position: relative; text-align: left; }
 .read p { margin-top: 16px; color: var(--ink); }
 .read p:first-child { margin-top: 0; }
 .read .intro { font-style: italic; color: var(--soft); }
-.read h3 { margin-top: 32px; font: 700 20px/26px var(--head); color: var(--ink); }
+.read h3 { margin-top: 40px; font: 700 20px/26px var(--head); color: var(--ink); }
 .read .big { margin-top: 20px; font: 700 28px/1.2 var(--head); }
-.read::after { content: ""; display: block; clear: both; }
+.still { width: 64%; margin: 32px auto; }
+.still img { width: 100%; height: auto; border-radius: 2px; }
 .note { margin-bottom: 16px; color: var(--soft); }
-.view audio { width: 100%; max-width: 40rem; color-scheme: dark; }
-.view video { width: 100%; height: auto; max-width: 360px; aspect-ratio: 9 / 16; border-radius: 3px; background: var(--deep); }
+.view audio { width: 100%; color-scheme: dark; }
+.view video { width: 100%; height: auto; max-width: 360px; aspect-ratio: 9 / 16; margin-inline: auto; border-radius: 3px; background: var(--deep); }
 
-/* ---------- Что внутри: лента кадров едет сама ---------- */
-.ribbon { margin-top: 32px; overflow: hidden; }
+/* ---------- Что внутри: предложение ---------- */
+.hook { max-width: 22em; margin: 28px auto 0; font: 600 24px/1.3 var(--head); color: var(--hi-text); }
+.ribbon { margin-top: 44px; overflow: hidden; }
 .track { display: flex; gap: 12px; width: max-content; }
 .track img { height: 240px; width: auto; aspect-ratio: 380 / 674; object-fit: cover; border-radius: 2px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -180,27 +163,25 @@ main > .block:first-child { padding-top: 40px; }
   .track [aria-hidden="true"] { display: none; }
 }
 @keyframes drift { to { transform: translateX(calc(-50% - 6px)); } }
-.inside-list { list-style: none; margin: 32px 0 0; padding: 0; max-width: 40rem; }
-.inside-list li { position: relative; padding: 16px 0 16px 28px; border-top: 1px solid var(--rule); }
-.inside-list li::before { content: ""; position: absolute; left: 0; top: 29px; width: 12px; height: 1px; background: var(--chrome); }
-.inside-list li:last-child { border-bottom: 1px solid var(--rule); }
-.give { margin-top: 28px; }
-.give:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; transition: none; }
+.offer { list-style: none; max-width: 32rem; margin: 52px auto 0; padding: 0; display: grid; gap: 36px; }
+.offer b { display: block; font: 700 24px/1.25 var(--head); color: var(--hi-text); text-wrap: balance; }
+.offer span { display: block; margin-top: 8px; color: var(--soft); }
+.give { margin-top: 48px; }
 
 /* ---------- Вопросы ---------- */
-.qa { margin-top: 24px; max-width: 46rem; border-top: 1px solid var(--rule); }
-.qa details { border-bottom: 1px solid var(--rule); }
-.qa summary { position: relative; list-style: none; cursor: pointer; padding: 20px 40px 20px 0; font: 600 19px/26px var(--head); color: var(--ink); transition: color 150ms; }
+.qa { max-width: 34rem; margin: 32px auto 0; }
+.qa details + details { margin-top: 8px; }
+.qa summary { list-style: none; cursor: pointer; padding: 12px 0; font: 600 20px/1.35 var(--text); color: var(--ink); transition: color 150ms; }
 .qa summary::-webkit-details-marker { display: none; }
-.qa summary::before, .qa summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 1.5px; background: var(--chrome); transition: transform 300ms var(--ease); }
-.qa summary::after { transform: rotate(90deg); }
-.qa details[open] summary::after { transform: rotate(0deg); }
+.qa summary::after { content: "\00a0\00a0+"; display: inline; color: var(--chrome-mid); font-weight: 400; }
+.qa details[open] summary::after { content: "\00a0\00a0\2212"; }
 .qa summary:hover { color: var(--hi-text); }
 .qa summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
-.qa details p { padding: 0 0 20px; color: var(--soft); max-width: 40rem; }
+.qa details p { padding-bottom: 16px; color: var(--soft); }
 
-footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(--rule); color: var(--soft); font: 400 15px/24px var(--text); }
-.legal { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
+footer { padding: 96px var(--gutter) calc(var(--bar) + 40px); text-align: center; color: var(--soft); font: 400 15px/24px var(--text); }
+footer p { max-width: 30rem; margin-inline: auto; }
+.legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-top: 12px; }
 .legal a { padding-block: 8px; transition: color 150ms; }
 .legal a:hover { color: var(--ink); }
 .legal a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
@@ -221,38 +202,40 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
   .panel img { height: 100%; width: auto; max-width: none; }
   .panel.l { transform: translateX(calc(var(--split, 0) * -1px)); }
   .panel.r { transform: translateX(calc(var(--split, 0) * 1px)); }
-  .panel .think { width: 11em; max-width: none; font-size: 20px; }
-  .panel.l .think { right: calc(100% + 32px); text-align: right; }
-  .panel.r .think { left: calc(100% + 32px); }
+  .panel .think { max-width: 8em; font-size: 19px; }
+  .panel .think.l { left: 7%; }
+  .panel .think.r { right: 7%; text-align: right; }
   .cover-text { margin-top: 28px; text-align: center; }
   .title { font-size: 22px; line-height: 28px; }
   .cover h1 { max-width: 15em; margin-inline: auto; font-size: clamp(48px, 4.6vw, 68px); margin-top: 12px; }
   .cover h1 span { display: inline; }
   .lead { max-width: 32em; margin-inline: auto; margin-top: 12px; font-size: 21px; line-height: 30px; }
-  .buy { left: auto; right: 0; bottom: 0; padding: 0 40px 32px; gap: 28px; background: none; }
+  .buy { left: auto; right: 0; bottom: 0; padding: 0 40px 32px; gap: 16px; background: none; }
   .btn { flex: none; padding-inline: 40px; min-height: 56px; }
-  .block { padding-block: 120px; }
-  .block + .block { padding-top: 40px; }
-  .h2 { font-size: 52px; }
-  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 72px; align-items: start; }
-  .split > :last-child > :first-child { margin-top: 0; }
-  .thoughts li { font-size: 20px; }
-  .js .thoughts { height: 104px; }
-  .answer { font-size: 30px; }
+  .gift { min-height: 56px; padding-inline: 28px; }
+  .sec { padding-top: 160px; }
+  main > .sec:first-child { padding-top: 120px; }
+  .h2 { font-size: 56px; }
+  .copy { margin-top: 36px; }
+  .js .thoughts, .js .thoughts li { font-size: 38px; }
+  .js .thoughts { max-width: 34rem; height: 4.2em; }
+  .answer { font-size: 28px; }
   .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; }
   .facts dt { font-size: 112px; }
   .read .big { font-size: 34px; }
-  .read { position: relative; }
-  .still { position: absolute; left: calc(100% + 64px); width: 220px; margin: 0; }
-  .still.before { margin-top: 6px; }
-  .still.after { transform: translateY(-100%); margin-top: -6px; }
+  .still { position: absolute; left: calc(100% + 72px); width: 220px; margin: 0; }
+  .still.before { margin-top: 8px; }
+  .still.after { transform: translateY(-100%); margin-top: -8px; }
   .still.skip { display: none; }
+  .hook { font-size: 30px; }
   .track img { height: 360px; }
+  .offer b { font-size: 28px; }
   .view video { max-width: 400px; }
+  footer { padding-top: 160px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .half.l, .half.r { transform: none; }
-  .btn, .gift, .give, .mode, .mode::after, .qa summary::after { transition: none; }
+  .half.l, .half.r, .panel.l, .panel.r { transform: none; }
+  .btn, .gift, .give, .mode, .fold { transition: none; }
 }
 </style>
 <script>document.documentElement.classList.add('js');</script>
@@ -277,28 +260,20 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
 
 <header class="cover" id="top">
   <div class="frames" aria-hidden="true">
-    <div class="half l">
-      <img class="shot s1" src="img/c-18.jpg" width="380" height="674" alt="">
-      <img class="shot s2" src="img/c-35.jpg" width="380" height="674" alt="">
-      <img class="shot s3" src="img/c-11.jpg" width="624" height="1254" alt="">
-    </div>
-    <div class="half r">
-      <img class="shot s1" src="img/c-18.jpg" width="380" height="674" alt="">
-      <img class="shot s2" src="img/c-35.jpg" width="380" height="674" alt="">
-      <img class="shot s3" src="img/c-11.jpg" width="624" height="1254" alt="">
-    </div>
+    <div class="half l"><img class="shot" src="img/c-11.jpg" width="624" height="1254" alt=""></div>
+    <div class="half r"><img class="shot" src="img/c-11.jpg" width="624" height="1254" alt=""></div>
   </div>
   <div class="thinks">
-    <p class="think l first" data-k="a0" style="--t: 29%">Он&nbsp;меня больше не&nbsp;хочет?</p>
-    <p class="think r" data-k="a1" style="--t: 19%">Такая я&nbsp;ему не&nbsp;нужна?</p>
-    <p class="think l" data-k="a2" style="--t: 42%">Тебе противно со&nbsp;мной?</p>
-    <p class="think r" data-k="a3" style="--t: 33%">Мы&nbsp;теперь только мама и&nbsp;папа?</p>
-    <p class="think l" data-k="a4" style="--t: 15%">Скажу «нет», и&nbsp;он&nbsp;уйдет?</p>
-    <p class="think r" data-k="m0" style="--t: 47%">Она меня разлюбила?</p>
-    <p class="think l" data-k="m1" style="--t: 15%">А&nbsp;что мне теперь можно?</p>
-    <p class="think r" data-k="m2" style="--t: 22%">Тиме можно, а&nbsp;мне нет?</p>
-    <p class="think r" data-k="m3" style="--t: 34%">Меня здесь любит только сын?</p>
-    <p class="think l" data-k="m4" style="--t: 27%">Если дело не&nbsp;во&nbsp;мне, то&nbsp;в&nbsp;чем?</p>
+    <p class="think her first" data-k="a0" style="--t: 30%">Он&nbsp;меня больше не&nbsp;хочет?</p>
+    <p class="think his" data-k="m0" style="--t: 34%">Она меня разлюбила?</p>
+    <p class="think her" data-k="a1" style="--t: 38%">Такая я&nbsp;ему не&nbsp;нужна?</p>
+    <p class="think his" data-k="m1" style="--t: 26%">А&nbsp;что мне теперь можно?</p>
+    <p class="think her" data-k="a2" style="--t: 26%">Тебе противно со&nbsp;мной?</p>
+    <p class="think his" data-k="m2" style="--t: 42%">Тиме можно, а&nbsp;мне нет?</p>
+    <p class="think her" data-k="a3" style="--t: 44%">Мы&nbsp;теперь только мама и&nbsp;папа?</p>
+    <p class="think his" data-k="m3" style="--t: 30%">Меня здесь любит только сын?</p>
+    <p class="think her" data-k="a4" style="--t: 34%">Скажу „нет“, и&nbsp;он&nbsp;уйдет?</p>
+    <p class="think his" data-k="m4" style="--t: 38%">Если дело не&nbsp;во&nbsp;мне, то&nbsp;в&nbsp;чем?</p>
   </div>
   <span class="age">18+</span>
   <div class="cover-in">
@@ -308,9 +283,9 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
       <svg class="bal" aria-hidden="true"><use href="#logo-bal"/></svg>
     </div>
     <div class="strip" aria-hidden="true">
-      <figure class="panel l"><img src="img/c-18.jpg" width="380" height="674" alt=""><p class="think first" data-k="a0" style="--t: 24%">Он&nbsp;меня больше не&nbsp;хочет?</p><p class="think" data-k="a1" style="--t: 12%">Такая я&nbsp;ему не&nbsp;нужна?</p><p class="think" data-k="a2" style="--t: 36%">Тебе противно со&nbsp;мной?</p><p class="think" data-k="a3" style="--t: 48%">Мы&nbsp;теперь только мама и&nbsp;папа?</p><p class="think" data-k="a4" style="--t: 60%">Скажу «нет», и&nbsp;он&nbsp;уйдет?</p></figure>
+      <figure class="panel l"><img src="img/c-18.jpg" width="380" height="674" alt=""><p class="think l first" data-k="a0" style="--t: 24%">Он&nbsp;меня больше не&nbsp;хочет?</p><p class="think r" data-k="a1" style="--t: 16%">Такая я&nbsp;ему не&nbsp;нужна?</p><p class="think l" data-k="a2" style="--t: 52%">Тебе противно со&nbsp;мной?</p><p class="think r" data-k="a3" style="--t: 66%">Мы&nbsp;теперь только мама и&nbsp;папа?</p><p class="think l" data-k="a4" style="--t: 38%">Скажу „нет“, и&nbsp;он&nbsp;уйдет?</p></figure>
       <figure class="panel"><img src="img/c-11.jpg" width="624" height="1254" alt=""></figure>
-      <figure class="panel r"><img src="img/c-35.jpg" width="380" height="674" alt=""><p class="think" data-k="m0" style="--t: 40%">Она меня разлюбила?</p><p class="think" data-k="m1" style="--t: 14%">А&nbsp;что мне теперь можно?</p><p class="think" data-k="m2" style="--t: 26%">Тиме можно, а&nbsp;мне нет?</p><p class="think" data-k="m3" style="--t: 52%">Меня здесь любит только сын?</p><p class="think" data-k="m4" style="--t: 64%">Если дело не&nbsp;во&nbsp;мне, то&nbsp;в&nbsp;чем?</p></figure>
+      <figure class="panel r"><img src="img/c-35.jpg" width="380" height="674" alt=""><p class="think r" data-k="m0" style="--t: 46%">Она меня разлюбила?</p><p class="think l" data-k="m1" style="--t: 14%">А&nbsp;что мне теперь можно?</p><p class="think r" data-k="m2" style="--t: 22%">Тиме можно, а&nbsp;мне нет?</p><p class="think l" data-k="m3" style="--t: 64%">Меня здесь любит только сын?</p><p class="think r" data-k="m4" style="--t: 58%">Если дело не&nbsp;во&nbsp;мне, то&nbsp;в&nbsp;чем?</p></figure>
     </div>
     <div class="cover-text">
       <p class="title">Мы&nbsp;стали соседями?</p>
@@ -322,42 +297,36 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
 
 <main>
 
-<section class="block wrap" aria-labelledby="h-real">
-  <div class="split">
-    <h2 class="h2" id="h-real"><span class="mask"><span class="chrome">Основано на&nbsp;реальной истории одной пары</span></span></h2>
-    <div>
-      <p class="text ink" data-reveal>Аню и&nbsp;Максима (имена изменены) мы&nbsp;нашли среди читателей «Нет, это нормально». Они согласились рассказать нам историю своей жизни без&nbsp;прикрас: как познакомились, как ждали ребенка и&nbsp;как в&nbsp;<span class="nowrap">какой-то</span> момент каждый решил, что другой его разлюбил.</p>
-      <p class="text" data-reveal>Ничего необычного с&nbsp;ними не&nbsp;случилось. Так или&nbsp;почти так живут в&nbsp;первые годы с&nbsp;ребенком очень многие пары, только рассказывают об&nbsp;этом редко, даже друг другу. Мы&nbsp;сделали этот курс, чтобы помочь парам не&nbsp;стать соседями.</p>
-      <p class="text" data-reveal>Каждую главу сопровождает разбор врачей и&nbsp;психологов: почему с&nbsp;парой так случилось и&nbsp;что делать, если это происходит с&nbsp;вами.</p>
-    </div>
+<section class="sec" aria-labelledby="h-real">
+  <h2 class="h2" id="h-real"><span class="mask"><span class="chrome">Основано на&nbsp;реальной истории одной пары</span></span></h2>
+  <div class="copy" data-reveal>
+    <p>Аню и&nbsp;Максима (имена изменены) мы&nbsp;нашли среди читателей «Нет, это нормально». Они согласились рассказать нам историю своей жизни без&nbsp;прикрас: как познакомились, как ждали ребенка и&nbsp;как в&nbsp;<span class="nowrap">какой-то</span> момент каждый решил, что другой его разлюбил.</p>
+    <p>Ничего необычного с&nbsp;ними не&nbsp;случилось. Так или&nbsp;почти так живут в&nbsp;первые годы с&nbsp;ребенком очень многие пары, только рассказывают об&nbsp;этом редко, даже друг другу. Мы&nbsp;сделали этот курс, чтобы помочь парам не&nbsp;стать соседями.</p>
+    <p>Каждую главу сопровождает разбор врачей и&nbsp;психологов: почему с&nbsp;парой так случилось и&nbsp;что делать, если это происходит с&nbsp;вами.</p>
   </div>
 </section>
 
-<section class="block wrap" aria-labelledby="h-thoughts">
-  <div class="split">
-    <h2 class="h2" id="h-thoughts"><span class="mask"><span class="chrome">Знакомые мысли?</span></span></h2>
-    <div>
-      <ul class="thoughts" id="thoughts">
-        <li>«Вдруг секс навредит ребенку?»</li>
-        <li>«Почему мне больно, если врач сказал, что все зажило?»</li>
-        <li>«Сижу в&nbsp;машине у&nbsp;дома и&nbsp;не&nbsp;хочу подниматься»</li>
-        <li>«Секса не&nbsp;хочется совсем. Со&nbsp;мной <span class="nowrap">что-то</span> не&nbsp;так?»</li>
-        <li>«К&nbsp;вечеру не&nbsp;хочется, чтобы меня <span class="nowrap">кто-то</span> касался»</li>
-        <li>«Что&nbsp;бы&nbsp;я&nbsp;ни&nbsp;сделал дома, все не&nbsp;так»</li>
-        <li>«Я&nbsp;все делаю сама, а&nbsp;он&nbsp;даже не&nbsp;замечает»</li>
-        <li>«Опять поругались <span class="nowrap">из-за</span>&nbsp;немытой кружки»</li>
-        <li>«Мы&nbsp;разговариваем только о&nbsp;подгузниках»</li>
-        <li>«С&nbsp;кем он&nbsp;переписывается по&nbsp;ночам?»</li>
-        <li>«В&nbsp;нашей кровати теперь трое»</li>
-      </ul>
-      <p class="answer" data-reveal>На&nbsp;каждую из&nbsp;них есть ответ.</p>
-    </div>
-  </div>
+<section class="sec" aria-labelledby="h-thoughts">
+  <h2 class="h2" id="h-thoughts"><span class="mask"><span class="chrome">Знакомые мысли?</span></span></h2>
+  <ul class="thoughts" id="thoughts">
+    <li>«Вдруг секс навредит ребенку?»</li>
+    <li>«Почему мне больно, если врач сказал, что все зажило?»</li>
+    <li>«Сижу в&nbsp;машине у&nbsp;дома и&nbsp;не&nbsp;хочу подниматься»</li>
+    <li>«Секса не&nbsp;хочется совсем. Со&nbsp;мной <span class="nowrap">что-то</span> не&nbsp;так?»</li>
+    <li>«К&nbsp;вечеру не&nbsp;хочется, чтобы меня <span class="nowrap">кто-то</span> касался»</li>
+    <li>«Что&nbsp;бы&nbsp;я&nbsp;ни&nbsp;сделал дома, все не&nbsp;так»</li>
+    <li>«Я&nbsp;все делаю сама, а&nbsp;он&nbsp;даже не&nbsp;замечает»</li>
+    <li>«Опять поругались <span class="nowrap">из-за</span>&nbsp;немытой кружки»</li>
+    <li>«Мы&nbsp;разговариваем только о&nbsp;подгузниках»</li>
+    <li>«С&nbsp;кем он&nbsp;переписывается по&nbsp;ночам?»</li>
+    <li>«В&nbsp;нашей кровати теперь трое»</li>
+  </ul>
+  <p class="answer" data-reveal>На&nbsp;каждую из&nbsp;них есть ответ.</p>
 </section>
 
-<section class="block wrap" aria-labelledby="h-facts">
+<section class="sec" aria-labelledby="h-facts">
   <h2 class="h2" id="h-facts"><span class="mask"><span class="chrome">Ни&nbsp;одного совета «по&nbsp;опыту подруги»</span></span></h2>
-  <p class="text" data-reveal>Курс построен на&nbsp;доказательной медицине: каждый совет в&nbsp;разборах опирается на&nbsp;исследования, клинические рекомендации и&nbsp;мнение специалистов.</p>
+  <div class="copy" data-reveal><p>Курс построен на&nbsp;доказательной медицине: каждый совет в&nbsp;разборах опирается на&nbsp;исследования, клинические рекомендации и&nbsp;мнение специалистов.</p></div>
   <dl class="facts">
     <div data-reveal><dt class="chrome" data-count="250">250</dt><dd>исследований. У&nbsp;каждого разбора свой список источников.</dd></div>
     <div data-reveal><dt class="chrome" data-count="37">37</dt><dd>клинических рекомендаций и&nbsp;медицинских справочников.</dd></div>
@@ -365,9 +334,9 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
   </dl>
 </section>
 
-<section class="block wrap" aria-labelledby="h-prolog" id="prolog">
-  <h2 class="h2" id="h-prolog"><span class="mask"><span class="chrome">Пролог</span></span></h2>
-  <div class="modes" role="tablist" aria-label="Пролог" hidden>
+<section class="sec" aria-labelledby="h-prolog" id="prolog">
+  <h2 class="h2" id="h-prolog"><span class="mask"><span class="chrome">Пролог романа</span></span></h2>
+  <div class="modes" role="tablist" aria-label="Пролог романа" hidden>
     <button class="mode" type="button" role="tab" id="t-read" aria-controls="v-read" aria-selected="true">Читать</button>
     <button class="mode" type="button" role="tab" id="t-listen" aria-controls="v-listen" aria-selected="false" tabindex="-1">Слушать</button>
     <button class="mode" type="button" role="tab" id="t-watch" aria-controls="v-watch" aria-selected="false" tabindex="-1">Смотреть</button>
@@ -433,11 +402,9 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
   </div>
 </section>
 
-<section class="block" aria-labelledby="h-inside">
-  <div class="wrap">
-    <h2 class="h2" id="h-inside"><span class="mask"><span class="chrome">Что внутри</span></span></h2>
-    <p class="text ink" data-reveal>Как Аня и&nbsp;Максим дошли до&nbsp;этой ночи и&nbsp;что было после нее, рассказывает роман.</p>
-  </div>
+<section class="sec" aria-labelledby="h-inside">
+  <h2 class="h2" id="h-inside"><span class="mask"><span class="chrome">Что внутри</span></span></h2>
+  <p class="hook" data-reveal>Как Аня и&nbsp;Максим дошли до&nbsp;этой ночи и&nbsp;что было после нее, рассказывает роман.</p>
   <div class="ribbon">
     <div class="track">
       <img src="img/n-12.jpg" width="380" height="674" loading="lazy" alt="Дом ночью">
@@ -474,18 +441,16 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
       <img src="img/n-48.jpg" width="380" height="674" loading="lazy" alt="" aria-hidden="true">
     </div>
   </div>
-  <div class="wrap">
-    <ul class="inside-list">
-      <li>Роман «Мы&nbsp;стали соседями?» целиком: текстом, в&nbsp;картинках и&nbsp;в&nbsp;аудио.</li>
-      <li>Разбор врачей и&nbsp;психологов после каждой главы, его тоже можно слушать.</li>
-      <li>Бонус: бесплатная первая консультация психолога Балансити стоимостью 5&nbsp;000&nbsp;₽, прийти можно вдвоем. Балансити&nbsp;— онлайн-сервис детских, подростковых и&nbsp;семейных психологов, туда попадает один кандидат из&nbsp;пятидесяти.</li>
-      <li>Доступ бессрочный, подписки нет.</li>
-    </ul>
-    <a class="give" href="#gift">Подарить курс</a>
-  </div>
+  <ul class="offer">
+    <li data-reveal><b>Роман «Мы&nbsp;стали соседями?» целиком:</b><span>текстом, в&nbsp;картинках и&nbsp;в&nbsp;аудио.</span></li>
+    <li data-reveal><b>Разбор врачей и&nbsp;психологов после каждой главы,</b><span>его тоже можно слушать.</span></li>
+    <li data-reveal><b>Бонус: бесплатная первая консультация психолога Балансити стоимостью 5&nbsp;000&nbsp;₽, прийти можно вдвоем.</b><span>Балансити&nbsp;— онлайн-сервис детских, подростковых и&nbsp;семейных психологов, туда попадает один кандидат из&nbsp;пятидесяти.</span></li>
+    <li data-reveal><b>Доступ бессрочный, подписки нет.</b></li>
+  </ul>
+  <a class="give" href="#gift">Подарить курс</a>
 </section>
 
-<section class="block wrap" aria-labelledby="h-faq">
+<section class="sec" aria-labelledby="h-faq">
   <h2 class="h2" id="h-faq"><span class="mask"><span class="chrome">Вопросы</span></span></h2>
   <div class="qa">
     <details><summary>Мы&nbsp;только ждем ребенка. Не&nbsp;рано?</summary><p>Нет. Многое начинается еще в&nbsp;беременность: страх навредить ребенку, ссоры о&nbsp;том, кто будет вставать ночью. О&nbsp;таком проще договориться заранее.</p></details>
@@ -501,10 +466,8 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>Курс издания «Нет, это нормально» и&nbsp;сервиса психологической помощи Балансити, 18+.</p>
-    <p class="legal"><a href="https://n-e-n.ru/oferta/">Оферта</a><a href="https://n-e-n.ru/privacy/">Политика конфиденциальности</a></p>
-  </div>
+  <p>Курс издания «Нет, это нормально» и&nbsp;сервиса психологической помощи Балансити, 18+.</p>
+  <p class="legal"><a href="https://n-e-n.ru/oferta/">Оферта</a><a href="https://n-e-n.ru/privacy/">Политика конфиденциальности</a></p>
 </footer>
 
 <div class="buy">
@@ -528,11 +491,10 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
     revealables.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* обложка: кадр расходится по середине, когда начинаешь листать */
+  /* обложка: когда начинаешь листать, кадры расходятся, между ними открывается щель */
   var cover = document.querySelector('.cover');
   if (!reduce) {
-    var ticking = false;
-    var max = innerWidth >= 900 ? 22 : 16;
+    var ticking = false, max = innerWidth >= 900 ? 22 : 16;
     function split() {
       ticking = false;
       var p = Math.min(1, Math.max(0, scrollY / (cover.offsetHeight * 0.6)));
@@ -542,25 +504,23 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
     addEventListener('resize', function () { max = innerWidth >= 900 ? 22 : 16; split(); });
   }
 
-  /* обложка: пять сомнений Ани на ее кадре, пять сомнений Максима на его, потом оба и название */
+  /* обложка: сомнения по очереди, ее и его, потом название договаривает за обоих */
   if (!reduce) {
     var steps = [];
-    for (var k = 0; k < 5; k++) steps.push({ f: 's1', t: 'a' + k, ms: 2600 });
-    for (k = 0; k < 5; k++) steps.push({ f: 's2', t: 'm' + k, ms: 2600 });
-    steps.push({ f: 's3', t: null, ms: 5200 });
-    var step = -1, timer2 = null;
+    for (var k = 0; k < 5; k++) { steps.push({ t: 'a' + k, ms: 2700 }); steps.push({ t: 'm' + k, ms: 2700 }); }
+    steps.push({ t: null, ms: 3600 });
+    var step = -1, ct = null;
     function go() {
       step = (step + 1) % steps.length;
       var st = steps[step];
       cover.classList.add('run');
-      cover.querySelectorAll('.shot').forEach(function (img) { img.classList.toggle('on', img.classList.contains(st.f)); });
       cover.querySelectorAll('.think.on').forEach(function (el) { el.classList.remove('on'); });
-      if (st.t) setTimeout(function () { cover.querySelectorAll('[data-k="' + st.t + '"]').forEach(function (el) { el.classList.add('on'); }); }, 350);
+      if (st.t) setTimeout(function () { cover.querySelectorAll('[data-k="' + st.t + '"]').forEach(function (el) { el.classList.add('on'); }); }, 400);
       cover.classList.toggle('lit', !st.t);
-      timer2 = setTimeout(go, st.ms);
+      ct = setTimeout(go, st.ms);
     }
-    function play() { if (!timer2) go(); }
-    function hold() { if (!timer2) return; clearTimeout(timer2); timer2 = null; step = (step - 1 + steps.length) % steps.length; }
+    function play() { if (!ct) go(); }
+    function hold() { if (!ct) return; clearTimeout(ct); ct = null; step = (step - 1 + steps.length) % steps.length; }
     if (io) new IntersectionObserver(function (es) { es[0].isIntersecting ? play() : hold(); }).observe(cover);
     else play();
   }
@@ -583,17 +543,15 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
     shine();
   }
 
-  /* знакомые мысли: по одной, как уведомление ночью */
+  /* знакомые мысли: по одной */
   var list = document.getElementById('thoughts');
   if (list && !reduce) {
     var items = list.querySelectorAll('li'), i = -1, timer = null;
     function next() {
-      if (i >= 0) { items[i].classList.remove('on'); items[i].classList.add('off'); }
-      var prev = i; i = (i + 1) % items.length;
-      setTimeout(function () { if (prev >= 0) items[prev].classList.remove('off'); }, 700);
+      var prev = i;
+      if (prev >= 0) { items[prev].classList.remove('on'); items[prev].classList.add('off'); setTimeout(function () { items[prev].classList.remove('off'); }, 700); }
+      i = (i + 1) % items.length;
       items[i].classList.add('on');
-      list.classList.add('lit');
-      setTimeout(function () { list.classList.remove('lit'); }, 900);
     }
     function start() { if (!timer) { next(); timer = setInterval(next, 2800); } }
     function stop() { clearInterval(timer); timer = null; }
@@ -609,20 +567,20 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
         if (!e.isIntersecting) return;
         no.unobserve(e.target);
         var el = e.target, to = +el.dataset.count, t0 = null;
-        function step(t) {
+        function stepN(t) {
           if (!t0) t0 = t;
-          var k = Math.min(1, (t - t0) / 1400), v = 1 - Math.pow(1 - k, 3);
+          var q = Math.min(1, (t - t0) / 1400), v = 1 - Math.pow(1 - q, 3);
           el.textContent = Math.round(to * v);
-          if (k < 1) requestAnimationFrame(step);
+          if (q < 1) requestAnimationFrame(stepN);
         }
         el.textContent = '0';
-        requestAnimationFrame(step);
+        requestAnimationFrame(stepN);
       });
     }, { threshold: 0.6 });
     nums.forEach(function (n) { no.observe(n); });
   }
 
-  /* одна ссылка «Подарить курс» на экране */
+  /* одна кнопка «Подарить курс» на экране */
   var give = document.querySelector('.give'), bar = document.querySelector('.buy');
   if (io && give) new IntersectionObserver(function (es) { bar.classList.toggle('quiet', es[0].isIntersecting); }).observe(give);
 
@@ -643,11 +601,11 @@ footer { padding-block: 40px calc(var(--bar) + 40px); border-top: 1px solid var(
     }
     if (focus) tab.focus();
   }
-  tabs.forEach(function (t, k) {
+  tabs.forEach(function (t, n) {
     t.addEventListener('click', function () { show(t); });
     t.addEventListener('keydown', function (e) {
       var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { e.preventDefault(); show(tabs[(k + d + tabs.length) % tabs.length], true); }
+      if (d) { e.preventDefault(); show(tabs[(n + d + tabs.length) % tabs.length], true); }
     });
   });
   show(tabs[0]);
