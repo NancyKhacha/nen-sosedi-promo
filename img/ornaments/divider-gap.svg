@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 40" width="1600" height="40">
+  <style>
+    @media (max-width: 760px) {
+      .thread { stroke-width: 1 }
+    }
+  </style>
+  <defs>
+    <linearGradient id="g-thread" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="19.75" y2="21.35">
+      <stop stop-color="#7C828A"/>
+      <stop offset=".26" stop-color="#E3E6EA"/>
+      <stop offset=".48" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#B0B6BD"/>
+    </linearGradient>
+    <linearGradient id="g-glint">
+      <stop stop-color="#7C828A" stop-opacity=".74"/>
+      <stop offset=".26" stop-color="#E3E6EA" stop-opacity="0"/>
+      <stop offset=".44" stop-color="#FFFFFF" stop-opacity=".5"/>
+      <stop offset=".56" stop-color="#FFFFFF" stop-opacity=".5"/>
+      <stop offset=".74" stop-color="#E3E6EA" stop-opacity="0"/>
+      <stop offset="1" stop-color="#7C828A" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="g-gem" x1="0" x2="0" y2="1">
+      <stop stop-color="#7C828A"/>
+      <stop offset=".27" stop-color="#E3E6EA"/>
+      <stop offset=".45" stop-color="#FFFFFF"/>
+      <stop offset=".62" stop-color="#7C828A"/>
+      <stop offset="1" stop-color="#B0B6BD"/>
+    </linearGradient>
+    <g id="g-cut">
+      <path d="M-10 0 0-9 10 0 0 9Z" fill="url(#g-gem)"/>
+      <path d="M-10 0 0-9-2-2Z" fill="#FFFFFF"/>
+      <path d="M0-9 10 0 3-2-2-2Z" fill="#B0B6BD"/>
+      <path d="M-10 0-2 2 0 9Z" fill="#7C828A"/>
+      <path d="M0 9 3 2 10 0Z" fill="#E3E6EA"/>
+      <path d="M-2-2H3L5 0H-5Z" fill="#FFFFFF"/>
+    </g>
+  </defs>
+  <path class="thread" d="M0 20.55H702M898 20.55H1600" stroke="url(#g-thread)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+  <path d="M0 19.8H702V21.3H0ZM898 19.8H1600V21.3H898Z" fill="url(#g-glint)"/>
+  <use xlink:href="#g-cut" x="710" y="20.55"/>
+  <use xlink:href="#g-cut" x="890" y="20.55"/>
+</svg>

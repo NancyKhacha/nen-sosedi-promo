@@ -95,8 +95,8 @@ a { color: inherit; text-underline-offset: 0.16em; text-decoration-thickness: 1p
 .sec { padding: 64px var(--gutter) 0; }
 .sec > * { max-width: 40rem; margin-inline: auto; }
 main > .sec:first-child { padding-top: 48px; }
-/* двойная хромовая линейка, толстая и тонкая, как полоса над рубрикой на обложке */
-.sec::before { content: ""; display: block; max-width: 40rem; height: 8px; margin: 0 auto 56px; background: linear-gradient(90deg, var(--chrome-lo), var(--chrome-hi) 35%, var(--chrome-mid) 70%, var(--chrome-lo)) top / 100% 3px no-repeat, linear-gradient(90deg, var(--chrome-lo), var(--chrome-hi) 35%, var(--chrome-mid) 70%, var(--chrome-lo)) bottom / 100% 1px no-repeat; }
+/* разделитель от Codex: две хромовые линии не сходятся, между ними разрыв, как сорок сантиметров на кровати */
+.sec::before { content: ""; display: block; max-width: 40rem; height: 16px; margin: 0 auto 56px; background: url(img/ornaments/divider-gap.svg) center / contain no-repeat; }
 /* заголовок раздела: узкие капсы на всю колонку, как имя автора */
 .h2 { font: 800 44px/0.96 var(--head); text-transform: uppercase; letter-spacing: -0.02em; }
 .copy { margin-top: 28px; }
@@ -225,7 +225,7 @@ footer > * { max-width: 40rem; margin-inline: auto; }
   .sec > *, .sec::before, footer > * { max-width: 44rem; }
   /* сцена на десктопе: кадр и текст рядом, кадр то слева, то справа */
   .sec.scene { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 72px; max-width: 76rem; margin-inline: auto; }
-  .sec.scene::before { grid-column: 1 / -1; width: 100%; max-width: none; }
+  .sec.scene::before { grid-column: 1 / -1; width: 100%; max-width: 44rem; justify-self: center; }
   .sec.scene > * { grid-column: 2; max-width: 40rem; margin-inline: 0; }
   .sec.scene > .scene-pic { grid-column: 1; grid-row: 2 / 6; margin: 0; align-self: start; }
   .sec.scene.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мы стали соседями? — Разделители</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: #0B0B0C;
+      color: #E3E6EA;
+      font: 14px/1.5 Onest, Arial, sans-serif;
+      color-scheme: dark;
+    }
+    main { padding-block: 56px 80px }
+    section + section { margin-top: 96px }
+    h2 {
+      margin: 0 0 44px;
+      text-align: center;
+      font: 500 20px/1.2 "Fira Sans", Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .viewport { overflow-x: auto }
+    .samples {
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 60px;
+    }
+    .desktop { width: 1440px }
+    .mobile { width: 390px }
+    figure { margin: 0 }
+    figcaption {
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #9BA1AA;
+    }
+    img { display: block; width: 100%; height: auto }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="desktop">
+      <h2 id="desktop">1440 px</h2>
+      <div class="viewport">
+        <div class="samples desktop">
+          <figure>
+            <figcaption>divider-ruler.svg</figcaption>
+            <img src="divider-ruler.svg" alt="Шкала с сорока интервалами">
+          </figure>
+          <figure>
+            <figcaption>divider-gap.svg</figcaption>
+            <img src="divider-gap.svg" alt="Две линии с ромбами и просветом в центре">
+          </figure>
+          <figure>
+            <figcaption>divider-warner.svg</figcaption>
+            <img src="divider-warner.svg" alt="Двойная полоса с тиснением и ромбами по краям">
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="mobile">
+      <h2 id="mobile">390 px</h2>
+      <div class="viewport">
+        <div class="samples mobile">
+          <figure>
+            <figcaption>divider-ruler.svg</figcaption>
+            <img src="divider-ruler.svg" alt="Шкала с сорока интервалами">
+          </figure>
+          <figure>
+            <figcaption>divider-gap.svg</figcaption>
+            <img src="divider-gap.svg" alt="Две линии с ромбами и просветом в центре">
+          </figure>
+          <figure>
+            <figcaption>divider-warner.svg</figcaption>
+            <img src="divider-warner.svg" alt="Двойная полоса с тиснением и ромбами по краям">
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    for (const strip of document.querySelectorAll('.viewport')) {
+      strip.scrollLeft = (strip.scrollWidth - strip.clientWidth) / 2
+    }
+  </script>
+</body>
+</html>

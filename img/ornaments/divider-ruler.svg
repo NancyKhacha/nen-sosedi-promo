@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 40" width="1600" height="40">
+  <style>
+    @media (max-width: 760px) {
+      .long { stroke-width: 1.05 }
+      .half { stroke-width: .8 }
+      .base { stroke-width: 1 }
+      .fine { stroke-width: 1.35 }
+    }
+  </style>
+  <defs>
+    <linearGradient id="r-scale" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="8" y2="30">
+      <stop stop-color="#7C828A"/>
+      <stop offset=".23" stop-color="#E3E6EA"/>
+      <stop offset=".5" stop-color="#FFFFFF"/>
+      <stop offset=".82" stop-color="#B0B6BD"/>
+      <stop offset="1" stop-color="#7C828A"/>
+    </linearGradient>
+    <linearGradient id="r-edge" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="29.7" y2="31.5">
+      <stop stop-color="#7C828A"/>
+      <stop offset=".24" stop-color="#E3E6EA"/>
+      <stop offset=".48" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#B0B6BD"/>
+    </linearGradient>
+    <g id="r-major">
+      <path class="long" d="M0 9V30" stroke="url(#r-scale)" stroke-width="1.45" vector-effect="non-scaling-stroke"/>
+      <path d="M0 6.5 2 9.5 0 14-2 9.5Z" fill="#B0B6BD"/>
+      <path d="M0 6.5V14L-2 9.5Z" fill="#FFFFFF"/>
+    </g>
+    <g id="r-unit">
+      <use xlink:href="#r-major"/>
+      <path class="fine" d="M4 23V30M8 23V30M12 23V30M16 23V30M24 23V30M28 23V30M32 23V30M36 23V30" stroke="url(#r-scale)" stroke-width="1.1"/>
+      <path class="half" d="M20 17V30" stroke="url(#r-scale)" stroke-width="1.05" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g id="r-five">
+      <use xlink:href="#r-unit"/>
+      <use xlink:href="#r-unit" x="40"/>
+      <use xlink:href="#r-unit" x="80"/>
+      <use xlink:href="#r-unit" x="120"/>
+      <use xlink:href="#r-unit" x="160"/>
+    </g>
+    <g id="r-ten">
+      <use xlink:href="#r-five"/>
+      <use xlink:href="#r-five" x="200"/>
+    </g>
+  </defs>
+  <g transform="translate(2 0) scale(.9975 1)">
+    <use xlink:href="#r-ten"/>
+    <use xlink:href="#r-ten" x="400"/>
+    <use xlink:href="#r-ten" x="800"/>
+    <use xlink:href="#r-ten" x="1200"/>
+    <use xlink:href="#r-major" x="1600"/>
+  </g>
+  <path class="base" d="M0 30.6H1600" stroke="url(#r-edge)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+</svg>
